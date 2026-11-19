@@ -1,0 +1,53 @@
+# Evidence limits and open questions
+
+## Coverage ledger
+
+| Claim | Current evidence | Status and next discriminating check |
+|---|---|---|
+| Promon component in this build | Decoded read-only data contains repeated `promon.pbi.*` metadata. | **Direct static evidence.** Exact Shield version remains unknown. |
+| File-backed reconstruction | Three constructor ChaCha8 calls and seven table-defined second-stage regions; per-region hashes and bounded emulator cross-checks. | **Offline observed / reconstructed.** Smaller encoded objects and later runtime transforms may remain. |
+| Native string bridge | DEX `C4963m.d(int)` calls and mapped native registration/lookup path. | **Static mapping.** The runtime store's population and a complete ID-to-string table are unresolved. |
+| Root/environment checks | Some properties, mount inputs, local predicates, and local result state are identified. | **Partial static trace.** The path from each result to a Valu UI or server decision is not complete. |
+| Anti-debug and anti-hook | Relevant syscalls, signals, and library code are present. | **Presence only** where no specific predicate and consumer are traced. No active-policy claim follows from an import or a PBI field. |
+| App response | A native boolean controls an early Java `onCreate` branch; its recovered UID test aligns with Android isolated-process UIDs. | **Local control flow.** This is not established as a threat verdict. Other response paths remain open. |
+| Server enforcement | No paired device/network/server trace. | **Unknown.** Do not infer rejection or acceptance from client telemetry code. |
+
+## Offline model boundary
+
+The constructor and a targeted second-stage call were analyzed in an emulator
+with synthetic Android state. The model manually applied ARM REL relocations
+and supplied selected `/proc` content, libc behavior, and syscall results.
+The first 85,440 bytes of the largest second-stage region matched the
+emulator's output byte-for-byte; a block in the next region matched a direct
+native call. The rest of the seven-region image follows the same recovered
+table and ChaCha8 calculation. This is a strong reconstruction of those
+file-backed regions, not a trace of a normal Valu launch.
+
+The 383-byte BSS payload is transient and was observed zeroed when the
+modeled constructor returned. The file-backed analysis ELF cannot carry that
+runtime state. No Android device or full Bionic, thread, IPC, and server model
+was available for this study.
+
+## Attribution and ownership cautions
+
+The old APKiD Promon rule looks for `.ncc`, `.ncd`, and `.ncu` sections that
+this image lacks; its failure to match does not negate the directly decoded
+`promon.pbi.*` marker. Conversely, Promon's product descriptions list possible
+protections; they do not prove a particular rule is enabled in this build.
+
+Java root probes in Dynatrace and Firebase Crashlytics belong to those SDKs'
+telemetry. They must not be folded into the native Promon detector map without
+a call/dataflow link. Flutter localization includes a device-not-supported
+message, but its producer and triggering condition have not been traced.
+
+## Open questions
+
+- Which runtime input populates the native indexed-string store, and what is
+  the validated ID-to-string coverage?
+- Which PBI rules are active, and which local detector results consume them?
+- Where does the native producer of the Java exception/FD response path run?
+- Does an actual app launch reach each mapped check, and what does Valu display?
+- Are any local signals sent to a backend, and how does that backend decide?
+
+Answers require evidence from the same Valu build and ABI. Findings from
+other Promon studies are hypotheses until reproduced on this image.

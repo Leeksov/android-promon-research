@@ -1,0 +1,17 @@
+# App and decoded binary samples are intentionally excluded.
+*.apk
+*.apkm
+*.xapk
+*.aab
+*.so
+*.dex
+*.dat
+
+# IDA databases and local traces.
+*.i64
+*.idb
+*.til
+*.nam
+*.log
+__pycache__/
+.DS_Store
