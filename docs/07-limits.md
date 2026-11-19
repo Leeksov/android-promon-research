@@ -34,6 +34,16 @@ that slot, but the model returned null and stopped **before executing fork**.
 Inventing a child process or IPC outcomes would not establish the normal app
 path that populates the string store and PBI configuration.
 
+Two later *separate* bounded probes assigned synthetic `fork` returns of `0`
+and `42`. The child branch closed one `socketpair` FD, registered its peer in
+`epoll`, and requested `PR_SET_DUMPABLE=0`; the parent did the symmetric FD
+operation and requested `PR_SET_DUMPABLE=1`. With those self-process calls
+modeled as successful, the child stopped at `rt_sigaction` and the parent at
+an unsupported indirect `prctl` call. Neither branch wrote the watched string
+store before stopping. These are branch observations, **not** a coherent
+two-process execution or evidence that normal startup reaches the string and
+PBI initializers.
+
 ## Attribution and ownership cautions
 
 The old APKiD Promon rule looks for `.ncc`, `.ncd`, and `.ncu` sections that
