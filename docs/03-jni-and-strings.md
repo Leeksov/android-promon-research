@@ -62,6 +62,8 @@ C4963m.d(int)
 
 The `String.intern()` call was confirmed with a bounded synthetic `JNIEnv` probe: `GetMethodID` received `intern` and `()Ljava/lang/String;`, then `CallObjectMethodV` was used. This confirms the local Java string conversion. It does not disclose the values returned for individual IDs. The store's population and its runtime contents remain unresolved.
 
+Within the store, `sub_112C00` performs a lower-bound search over sorted eight-byte records `(u32 ID, u32 packed value)`. The count and record pointer reside in the store's index structure at offsets `+4` and `+8`; `loc_419250` splits a found value into high bits (`value >> 4`) and a low nibble (`value & 0xF`) for a subsequent lookup. This identifies the index shape, not the backing text or a validated ID-to-string pair. The store pointer at singleton `0x4B6478 + 0x130` is installed only after `JavaVM.GetEnv`, and a later `J.b(Application)` path starts cache work; the constructor alone leaves the store empty.
+
 Other selected `C4963m` mappings are `b(int): boolean` → `0x1E89A1` (method ID `0x1279`), `e(int): void` → `0x1E89FD` (`0x13F1`), and `a(Class,int): void` → `0x1E8A5D` (`0x1141`). The boolean path yields 0 or 1 through `CLZ` followed by a right shift. The remaining four native pointers are recorded in the internal analysis manifest, but their Java overload names are not all proven.
 
 ## The `J.a()` application gate

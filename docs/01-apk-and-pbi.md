@@ -43,13 +43,14 @@ The corrected offline artifact `libefgh_customer.stage2_plus_data.so` (SHA-256 `
 
 IDA xrefs in this exact corrected ELF identify generated protobuf methods rather than a policy instance. For example, `sub_263D40` serializes repeated `MaliciousPackagesToCheck` elements using wire tag 10 and cites the field label for diagnostics; `sub_263ED0` returns the type name. Those functions support the message type regardless of whether the current app configuration contains entries.
 
-A path that constructs runtime context objects was found, but the serialized PBI input remains unresolved:
+A JNI-mediated path that constructs runtime context objects was found, but the serialized PBI input remains unresolved:
 
 ```text
-caller 0x23B346 (R9 comes through a flattened dispatcher;
-                 one predecessor passes JNIEnv, full value flow unresolved)
+Java C4964n.a() -> native 0x18D120 -> flattened 0x23A9B0
+    -> 0x23B346 (R9 carries JNIEnv on this traced path)
     -> Thumb function 0x1131B8
-    -> sub_BEE5C returns an object; sub_1C9214 uses JNIEnv.NewLocalRef
+    -> sub_BEE5C()+8 supplies an Application reference;
+       sub_1C9214 uses JNIEnv.NewLocalRef
     -> source singleton sub_C3018() / BSS 0x4B3F08
        (sub_107938 and sub_107F10 mutate it at 0x113250/0x11325E)
     -> sub_28A308 copies source+24/source+36
@@ -59,8 +60,16 @@ caller 0x23B346 (R9 comes through a flattened dispatcher;
     -> Thumb code 0x3C6578 on a validated path
 ```
 
-`sub_3C63D0` reads the BSS context and performs comparisons before the path through `0x3C6578`, which constructs or consumes multiple PBI messages. One failure branch near `0x119680` calls `sub_1E5EF8(0x15)`; the numeric argument's meaning and downstream behavior are not established. A traced predecessor passes a JNI environment pointer into the flattened dispatcher; the value arriving at `0x23B346` has not been proved across every intervening state. It must **not** be labeled serialized PBI bytes. The origin and contents of the object returned by `sub_BEE5C`, as well as any serialized configuration input, remain unknown. The BSS addresses do not themselves contain a parseable instance in the file. No configuration-instance boundary, enabled detector list, package allowlist contents, or GOT/file-hash policy values were recovered.
+`sub_3C63D0` reads the BSS context and performs comparisons before the path through `0x3C6578`, which constructs or consumes multiple PBI messages. One failure branch near `0x119680` calls `sub_1E5EF8(0x15)`; the numeric argument's meaning and downstream behavior are not established. On the traced path, `R9` carries `JNIEnv`, **not** serialized PBI bytes. `sub_BEE5C()+8` holds a global reference to the `Application` object supplied earlier through `J.b(Application)`; its later use here does not identify where PBI bytes come from. The Java call to `C4964n.a()` is visible in `PlayStoreDeferredComponentManager.onStateUpdate`, but normal-startup activation of this route is not established. The BSS addresses do not themselves contain a parseable instance in the file. No configuration-instance boundary, enabled detector list, package allowlist contents, or GOT/file-hash policy values were recovered.
 
-The APK contains no standalone `.pbi`-named entry. Its `assets/colpabamicbb.dat` has an `lbts` header followed by three length-delimited records: tag `0x10`, length `0x410`; tag `0x20`, length `0x3210`; tag `0x30`, length `0x256D28`. The last record ends exactly at EOF. All three payloads are opaque. No literal reference to the asset file name was found in the four DEX files or decoded native ELF, and no call path connects this asset to the PBI runtime input. Such a connection remains a hypothesis.
+The APK contains no standalone `.pbi`-named entry. Its 2,466,660-byte `assets/colpabamicbb.dat` begins with `lbts` and then three exact `tag:u32le, length:u32le, payload` records:
 
-The seven-row table used for ChaCha code decryption is a separate, concrete configuration structure. Its presence cannot be used to infer PBI detector policy. A bounded runtime trace that captures the input at `0x23B346` or the populated BSS contexts would be needed to recover active PBI values. No such trace has been obtained.
+| Tag | Payload length | File offsets, end exclusive |
+|---:|---:|---|
+| `0x10` | 1,040 | `[0xC, 0x41C)` |
+| `0x20` | 12,816 | `[0x424, 0x3634)` |
+| `0x30` | 2,452,776 | `[0x363C, 0x25A364)` |
+
+The last record ends exactly at EOF. All three payloads are high-entropy and **have not been decrypted**. Whole-record zlib, gzip, Deflate, bzip2, LZMA, Zstd, LZ4, and Brotli attempts did not identify a standalone compressed stream; this does not identify a cipher. The APK entry itself uses ZIP Deflate compression, so Android's [`AssetManager.openFd`](https://developer.android.com/reference/android/content/res/AssetManager) cannot open it as an uncompressed file descriptor; streaming reads remain possible. No literal reference to the asset file name was found in the four DEX files or decoded native ELF, and no call path connects this asset to the PBI runtime input. Such a connection remains a hypothesis.
+
+The seven-row table used for ChaCha code decryption is a separate, concrete configuration structure. Its presence cannot be used to infer PBI detector policy. A bounded runtime trace of the populated BSS contexts and the actual PBI parser input would be needed to recover active PBI values. No such trace has been obtained.

@@ -32,6 +32,8 @@ The native initializer at `0x1D3AAC` creates a pipe-like FD pair in `0x4B5E44`. 
 
 The second pipe FD is stored for native use at `0x1D3CEC → 0xFED0C`; a worker passes it with a constructed string to `sub_FEC7C`, which repeatedly invokes a write-like imported thunk and handles `EAGAIN`/`EINTR`. This establishes a local message transport candidate. The native string's source, its two-character code, and a connection from the `0x12` mount result to this writer are **not** established. The Java reader parses a two-character hexadecimal code ending at `?`, creates an `ak`-derived `RuntimeException`, and invokes the default `UncaughtExceptionHandler`.
 
+One static producer path is visible in the signal handler `0x1D3850`. When its guard byte is not `1`, the branch at `0x1D3876` skips a stack-canary failure call and reaches `0x1D3934`, which passes the signal, siginfo, and context to publisher `0xFEF10` before an exit-like call. The publisher fills shared state and signals a worker; that worker formats a message and reaches the second-FD writer above. This is a **conditional signal-to-native-pipe path**, not proof that a particular RASP detector raised the signal or that the `0x12` mount result used this path.
+
 `lzurjyz.J.a(): boolean` gates part of `MainApplication.onCreate`; its native predicate is consistent with an isolated-process UID check, as traced in [JNI registration and strings](03-jni-and-strings.md), and has no established connection to these environment checks. No detector-to-Valu-UI, detector-to-backend, or server-enforcement chain is established.
 
 ## Attribution and exclusions
