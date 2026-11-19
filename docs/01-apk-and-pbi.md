@@ -29,7 +29,7 @@ The manifest declares three non-exported `isolatedProcess` services under `lzurj
 
 The Java loader in `lzurjyz.ac` searches `res/payloadN.dat` entries, while `C4965o` can instantiate `InMemoryDexClassLoader` from resulting byte buffers. No `res/payloadN.dat` entry was found in the base APK or any of the 19 supplied splits. The code path's presence does not prove an additional DEX was loaded in this build. `assets/colpabamicbb.dat` is an opaque 2,466,660-byte `lbts` container (SHA-256 `ce73b5806a2e5d6d9a4631d09400478d1ce159771f7aac7ea66db7b347044630`). Its role and loader have not been linked to this Java path.
 
-`C4969s.d()` starts a `Thread` that reads a `ParcelFileDescriptor` stored in `C4969s.f4609b` (initial value `-1`). Its reader stops at a `?` terminator, interprets the first two characters as a hexadecimal code, constructs one of 26 `ak`-derived `RuntimeException` subclasses (with several codes sharing a class), and calls the process default `UncaughtExceptionHandler`. The switch explicitly covers 35 values from `0x00` through `0x25`; other values use a default subclass. This establishes a local error/exit sink. The native producer of the descriptor and messages, the meanings of the codes, and a path from a particular detection to this sink are not yet established.
+`C4969s.d()` starts a `Thread` that reads a `ParcelFileDescriptor` stored in `C4969s.f4609b` (initial value `-1`). Its reader stops at a `?` terminator, interprets the first two characters as a hexadecimal code, constructs one of 26 `ak`-derived `RuntimeException` subclasses (with several codes sharing a class), and calls the process default `UncaughtExceptionHandler`. The switch explicitly covers 35 values from `0x00` through `0x25`; other values use a default subclass. This establishes a local error/exit sink. A native pipe-to-Java handoff consistent with this class is traced in [Environment and response](04-environment-and-response.md); the meanings of the codes and a path from a particular detection to this sink are not yet established.
 
 One additional injected class, `lzurjyz.ag`, holds the string `libjni_proxy_launcher.so` and passes it to a native method, but no such library is present in the supplied ABI split and no direct Java callsite to its wrapper was found. It is a lead, not evidence of runtime loading.
 
@@ -37,17 +37,19 @@ One additional injected class, `lzurjyz.ag`, holds the string `libjni_proxy_laun
 
 The DEX paths above are static observations from this exact build. JADX may reconstruct unusual code imperfectly; critical branches should be checked against DEX instructions. Presence of wrappers, services, SDK calls, or UI text does not establish active detection policy or a server decision. Root checks inside Dynatrace and Firebase Crashlytics code are separate third-party telemetry and should not be attributed to the protection runtime without a dataflow link.
 
-## PBI type code and configuration provenance
+## PBI type code and candidate runtime configuration path
 
 The corrected offline artifact `libefgh_customer.stage2_plus_data.so` (SHA-256 `776e99e7b60bf9803f7ed59afc46907e6a3e8d3c9a198a9b4ec101675d0406b0`) exposes 47 unique `promon.pbi.*` type and field labels. Examples include `promon.pbi.SignedPbiData` at file offset `0x7E1DA`, `promon.pbi.UnsignedPbiData` at `0x7AE07`, `promon.pbi.MaliciousPackagesToCheck.malicious_packages_to_check` at `0x802C7`, `promon.pbi.GotVerifyInfo` at `0x80FFC`, and `promon.pbi.AllowedPackagesForRootingCheck` at `0x84800`. The same region contains `/build/shield/modules/third_party/protobuf-src/...` build paths and `libprotobuf-native`. These are direct vendor/build and compiled-type markers. They do **not** reveal whether any corresponding check is enabled for Valu.
 
 IDA xrefs in this exact corrected ELF identify generated protobuf methods rather than a policy instance. For example, `sub_263D40` serializes repeated `MaliciousPackagesToCheck` elements using wire tag 10 and cites the field label for diagnostics; `sub_263ED0` returns the type name. Those functions support the message type regardless of whether the current app configuration contains entries.
 
-A runtime configuration path was found, but its input remains unresolved:
+A path that constructs runtime context objects was found, but the serialized PBI input remains unresolved:
 
 ```text
-caller 0x23B346 (input in SB, provenance unknown)
+caller 0x23B346 (R9 comes through a flattened dispatcher;
+                 one predecessor passes JNIEnv, full value flow unresolved)
     -> Thumb function 0x1131B8
+    -> sub_BEE5C returns an object; sub_1C9214 uses JNIEnv.NewLocalRef
     -> source singleton sub_C3018() / BSS 0x4B3F08
        (sub_107938 and sub_107F10 mutate it at 0x113250/0x11325E)
     -> sub_28A308 copies source+24/source+36
@@ -57,7 +59,7 @@ caller 0x23B346 (input in SB, provenance unknown)
     -> Thumb code 0x3C6578 on a validated path
 ```
 
-`sub_3C63D0` reads the BSS context and performs comparisons before the path through `0x3C6578`, which constructs or consumes multiple PBI messages. One failure branch near `0x119680` calls `sub_1E5EF8(0x15)`; the numeric argument's meaning and downstream behavior are not established. Because the two contexts are uninitialized BSS in the file, these addresses do not themselves contain a parseable serialized PBI instance. The source value held in `SB` at `0x23B346` has not been traced through the flattened dispatcher. No configuration-instance boundary, enabled detector list, package allowlist contents, or GOT/file-hash policy values were recovered.
+`sub_3C63D0` reads the BSS context and performs comparisons before the path through `0x3C6578`, which constructs or consumes multiple PBI messages. One failure branch near `0x119680` calls `sub_1E5EF8(0x15)`; the numeric argument's meaning and downstream behavior are not established. A traced predecessor passes a JNI environment pointer into the flattened dispatcher; the value arriving at `0x23B346` has not been proved across every intervening state. It must **not** be labeled serialized PBI bytes. The origin and contents of the object returned by `sub_BEE5C`, as well as any serialized configuration input, remain unknown. The BSS addresses do not themselves contain a parseable instance in the file. No configuration-instance boundary, enabled detector list, package allowlist contents, or GOT/file-hash policy values were recovered.
 
 The APK contains no standalone `.pbi`-named entry. Its `assets/colpabamicbb.dat` has an `lbts` header followed by three length-delimited records: tag `0x10`, length `0x410`; tag `0x20`, length `0x3210`; tag `0x30`, length `0x256D28`. The last record ends exactly at EOF. All three payloads are opaque. No literal reference to the asset file name was found in the four DEX files or decoded native ELF, and no call path connects this asset to the PBI runtime input. Such a connection remains a hypothesis.
 

@@ -9,7 +9,7 @@
 | Native string bridge | DEX `C4963m.d(int)` calls and mapped native registration/lookup path. | **Static mapping.** The runtime store's population and a complete ID-to-string table are unresolved. |
 | Root/environment checks | Some properties, mount inputs, local predicates, and local result state are identified. | **Partial static trace.** The path from each result to a Valu UI or server decision is not complete. |
 | Anti-debug and anti-hook | Relevant syscalls, signals, and library code are present. | **Presence only** where no specific predicate and consumer are traced. No active-policy claim follows from an import or a PBI field. |
-| App response | A native boolean controls an early Java `onCreate` branch; its recovered UID test aligns with Android isolated-process UIDs. | **Local control flow.** This is not established as a threat verdict. Other response paths remain open. |
+| App response | A native boolean controls an early Java `onCreate` branch; its recovered UID test aligns with Android isolated-process UIDs. A native pipe-to-Java exception transport is mapped by JNI field/method shape. | **Local control flow and high-confidence transport mapping.** Neither has a proven link from a specific detector to a Valu UI outcome. |
 | Server enforcement | No paired device/network/server trace. | **Unknown.** Do not infer rejection or acceptance from client telemetry code. |
 
 ## Offline model boundary
@@ -28,6 +28,12 @@ modeled constructor returned. The file-backed analysis ELF cannot carry that
 runtime state. No Android device or full Bionic, thread, IPC, and server model
 was available for this study.
 
+An extended early-JNI model reached `pipe2`, `socketpair`, and an indirect call
+slot after 73,726 basic blocks. The constructor requested `dlsym("fork")` for
+that slot, but the model returned null and stopped **before executing fork**.
+Inventing a child process or IPC outcomes would not establish the normal app
+path that populates the string store and PBI configuration.
+
 ## Attribution and ownership cautions
 
 The old APKiD Promon rule looks for `.ncc`, `.ncd`, and `.ncu` sections that
@@ -45,7 +51,7 @@ message, but its producer and triggering condition have not been traced.
 - Which runtime input populates the native indexed-string store, and what is
   the validated ID-to-string coverage?
 - Which PBI rules are active, and which local detector results consume them?
-- Where does the native producer of the Java exception/FD response path run?
+- Which detector result and message are passed to the native pipe writer and Java exception reader?
 - Does an actual app launch reach each mapped check, and what does Valu display?
 - Are any local signals sent to a backend, and how does that backend decide?
 

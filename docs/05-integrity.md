@@ -18,9 +18,15 @@ The JNI specification says a VM cannot load a library whose `JNI_OnLoad` returns
 
 `sub_355DB8` invokes the same encoded checksum callback and combines its output with stored values to compute a dispatch-related value. Callers at `0x238272` and `0x239C88` use that result in flattened state arithmetic. This establishes an additional code-byte dependency in control flow. The exact measured interval and all outcomes of these callers have not been validated, so this is **not** an independently confirmed detection-to-response path.
 
-## APK signature and installer observations
+## Native APK structure inspection
 
-The DEX class `X4.a` obtains the app signing certificate, computes its SHA-256, and reads the installer through `PackageManager`. Its MethodChannel is `dev.fluttercommunity.plus/package_info`, identifying the Flutter `package_info_plus` integration. A Dart or server-side consumer of these values has not been traced. This plugin's metadata collection is separate from the native checksum above and cannot by itself be attributed to a Promon anti-tamper verdict. No direct `PlayIntegrity` or `SafetyNet` call was located in the decompiled sources by name; obfuscation and Flutter AOT code limit what that negative search can establish.
+The decoded runtime also has a path separate from the code-derived JNI return. `sub_26ECD0` compares the `APK Sig Block 42` marker and parses an APK Signing Block object used by `sub_39092C`. `sub_1BE238` consumes that object and compares two 32-byte values through `sub_1BA448 → memcmp`. Its wrapper `sub_1BE228` is called from the flattened function at `0x23AFEA`, `0x23B7D8`, and `0x23BAEE`. On two of those paths, the boolean result changes parameters passed to the internal dispatcher `0x228180`.
+
+Another decoded path constructs `AndroidManifest.xml` at `0x113E66` and looks it up through an FNV-1a keyed ZIP-entry table at `0x113E78 → sub_1164E4`. These observations establish native inspection of APK signing and manifest structures plus local use of a digest comparison. The origin of the expected 32-byte value, the meaning of the dispatcher parameters, and any app-level response remain unresolved. They do not establish a full certificate-enforcement decision.
+
+## Flutter signature and installer metadata
+
+The DEX class `X4.a` obtains the app signing certificate, computes its SHA-256, and reads the installer through `PackageManager`. Its MethodChannel is `dev.fluttercommunity.plus/package_info`, identifying the Flutter `package_info_plus` integration. A Dart or server-side consumer of these values has not been traced. This plugin's metadata collection is separate from the native paths above and cannot by itself be attributed to a Promon anti-tamper verdict. No direct `PlayIntegrity` or `SafetyNet` call was located in the decompiled sources by name; obfuscation and Flutter AOT code limit what that negative search can establish.
 
 ## Evidence limits
 
@@ -29,6 +35,7 @@ The DEX class `X4.a` obtains the app signing certificate, computes its SHA-256, 
 | Stage 1 code bytes influence `JNI_OnLoad` return | IDA call path, word-reading loop, preserved `R0`, offline calculation yielding `JNI_VERSION_1_2` | Runtime globals and full Android load were not observed. |
 | The invocation measures `[0x45AE1C, 0x45EF28)` | Recovered domain constants, arguments, block-selection arithmetic, file-backed bytes | Applies to this specific call and build, not every checksum invocation. |
 | Other flattened paths depend on code bytes | `sub_355DB8` and callers `0x238272` / `0x239C88` | Their exact response and activation remain unresolved. |
-| Promon enforces APK signature or Play Integrity here | No linked native or Java source-to-verdict chain found | Package-info metadata and an absence of named APIs are insufficient evidence. |
+| Native code inspects APK signing structures | `APK Sig Block 42` parser, 32-byte comparison, local boolean consumer | Expected baseline and resulting app decision are unresolved. |
+| Promon enforces APK certificate or Play Integrity here | No complete source-to-verdict chain found | Native APK inspection, package-info metadata, and named-API searches do not establish enforcement. |
 
 The decoded ELF is an offline analysis artifact. It has not been installed or run as Valu on Android, and this section makes no claim about a server-side decision.
