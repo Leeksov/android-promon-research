@@ -16,6 +16,22 @@ for the examined value expression; equivalent processor flags were not proved.
 These observations support a classification of LLVM-like obfuscation, not an
 identification of a particular obfuscator or release.
 
+## Read-only unslopper audit
+
+The local `unslopper` update in commits `07dadec` and `c2991a8` adds action
+`40` for this exact corrected ELF hash. It checks ARM32 Thumb mode, byte
+fingerprints, incoming code references, and constant-state predecessor edges
+at the two hubs; it also reports an encoded indirect-call anchor. The action
+does not edit bytes, xrefs, function boundaries, microcode, or CFG edges. The
+sample test and two 32-bit MBA proofs passed, and a compiled plugin run in a
+fresh IDA session reported both hubs and the encoded-call anchor.
+
+The supplied IDA 9.5 SDK builds the plugin, but its native Hex-Rays API version
+does not match the installed decompiler. With `UNSLOP_PROMON_THUMB_AUDIT=1`, a
+separate audit-only plugin context accepts action `40` and rejects optimizer
+actions. This validates a diagnostic workflow, **not** automatic deflattening
+or semantic recovery of the full protected graph.
+
 ## Reproducible evidence workflow
 
 1. **Freeze sample identity.** Record package, app version, ABI split set,
