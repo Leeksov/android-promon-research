@@ -1,0 +1,95 @@
+{
+  "asset_sha256": "ce73b5806a2e5d6d9a4631d09400478d1ce159771f7aac7ea66db7b347044630",
+  "lbts_records": [
+    {
+      "tag": "0x10",
+      "start": "0xc",
+      "end_exclusive": "0x41c",
+      "length": 1040
+    },
+    {
+      "tag": "0x20",
+      "start": "0x424",
+      "end_exclusive": "0x3634",
+      "length": 12816
+    },
+    {
+      "tag": "0x30",
+      "start": "0x363c",
+      "end_exclusive": "0x25a364",
+      "length": 2452776
+    }
+  ],
+  "outer": [
+    {
+      "field": 1,
+      "wire": 2,
+      "data_start": "0x3641",
+      "length": 2452512,
+      "end_exclusive": "0x25a261"
+    },
+    {
+      "field": 2,
+      "wire": 2,
+      "data_start": "0x25a264",
+      "length": 256,
+      "end_exclusive": "0x25a364"
+    }
+  ],
+  "inner_field_counts": {
+    "1:2": 1,
+    "2:2": 29,
+    "3:2": 3033,
+    "4:2": 1,
+    "5:2": 1,
+    "6:2": 1,
+    "7:2": 1,
+    "8:2": 1,
+    "9:2": 1,
+    "11:2": 1,
+    "12:2": 1,
+    "14:2": 1
+  },
+  "inner_field_count_total": 3072,
+  "nested_message_field_counts": {
+    "1": {
+      "1": 1
+    },
+    "2": {
+      "1": 29
+    },
+    "3": {
+      "1": 3033
+    },
+    "4": {
+      "1": 1
+    },
+    "5": {
+      "1": 1
+    },
+    "6": {
+      "1": 1
+    },
+    "7": {
+      "1": 1
+    },
+    "8": {
+      "1": 1
+    },
+    "9": {
+      "1": 1
+    },
+    "11": {
+      "1": 1
+    },
+    "12": {
+      "1": 1
+    },
+    "14": {
+      "1": 1
+    }
+  },
+  "single_field1_payloads_aligned16": 3072,
+  "single_field1_sha256_suffix_matches": 0,
+  "scope": "wire structure and direct SHA-256 trailer tests only; no decryption or signature verification"
+}

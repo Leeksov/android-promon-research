@@ -1,0 +1,71 @@
+{
+  "sample": {
+    "asset": "assets/colpabamicbb.dat",
+    "sha256": "ce73b5806a2e5d6d9a4631d09400478d1ce159771f7aac7ea66db7b347044630",
+    "corrected_elf_sha256": "776e99e7b60bf9803f7ed59afc46907e6a3e8d3c9a198a9b4ec101675d0406b0"
+  },
+  "public_key": {
+    "source": "bounded private Chomper call to ELF loc_276370 with REL relocations and malloc/free hooks",
+    "der_length": 270,
+    "der_sha256": "84a59b23faa78a9b787f6217ad50c79dc8d98b1ce681dc53affac851d42d6ef0",
+    "type": "RSA-2048",
+    "public_exponent": 65537,
+    "private_key_present": false
+  },
+  "signatures": {
+    "algorithm": "RSA PKCS#1 v1.5 with SHA-512",
+    "code_path": "sub_11975C, with public key constructed by loc_276370; SHA-512 digest object at 0x48F928",
+    "tag_0x10": "verified, last 256 bytes sign preceding 784 bytes",
+    "tag_0x20": "verified, last 256 bytes sign preceding 12560 bytes",
+    "tag_0x30": "verified, outer field 2 (256 bytes) signs outer field 1 value (2452512 bytes)"
+  },
+  "tag_0x10": {
+    "native_decrypt": "success via loc_28FB00 key context and sub_1E9820 AES-CBC-style path in private Chomper",
+    "aes_cbc_plaintext_length": 761,
+    "aes_cbc_plaintext_sha256": "289d4d06eb71a51d017798544ac0d3dc4957bbe36cb4d48d5c4b79f279eed311",
+    "inner_wrapper": "AQaq + little-endian uncompressed length 1431 + raw Deflate",
+    "inflated_length": 1431,
+    "inflated_sha256": "baeec3bd5fa6d3ecb643663b10059f713643650320d8917e280593b0f4ad3b86",
+    "schema": "28 repeated JNI class records with 99 member-name IDs",
+    "jni_map": "evidence/jni_member_name_map.json"
+  },
+  "tag_0x20": {
+    "native_decrypt": "success via same context and sub_1E9820",
+    "aes_cbc_plaintext_length": 12532,
+    "aes_cbc_plaintext_sha256": "d0cb9e7339249396e35f191ebbaec6bdc944ab7fdbee02d3df717224d912ba0c",
+    "inner_wrapper": "AQaq + 0xFFFFFFFF sentinel; code path bypasses Deflate and strips 8-byte header",
+    "raw_body_length": 12524,
+    "raw_body_sha256": "cc83a9b5fde1aa2f6561d400c37f42e24234c4999d194bca8a737b8aff5c48b8",
+    "semantic_role": "unresolved"
+  },
+  "tag_0x30": {
+    "outer_schema": "SignedPbiData, confirmed by generated parser/serializer and exact signature input",
+    "field_1": "UnsignedPbiData serialized bytes, length 2452512",
+    "field_2": "RSA-2048 signature, length 256",
+    "unsigned_pbi_field_counts": {
+      "1": 1,
+      "2": 29,
+      "3": 3033,
+      "4": 1,
+      "5": 1,
+      "6": 1,
+      "7": 1,
+      "8": 1,
+      "9": 1,
+      "11": 1,
+      "12": 1,
+      "14": 1
+    },
+    "nested_records": 3072,
+    "nested_single_field_1_byte_lengths_aligned_16": 3072,
+    "nested_direct_sha256_suffix_matches": 0,
+    "fields_2_and_3": "generated code links to EncryptedBlock type; JigsawBlock field 10 is absent in this asset",
+    "decryption": "not validated; applying the same tag10/20 padded helper to one sample from each repeated field produced structured partial output but a padding error"
+  },
+  "limits": [
+    "All native calls were bounded private emulation, not a device launch",
+    "malloc/free/memcpy/memset were modeled only for the reached calls",
+    "No raw key or proprietary plaintext is included in this manifest",
+    "The tag 0x30 body and tag 0x20 raw body are not semantically decoded"
+  ]
+}

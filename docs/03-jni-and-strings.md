@@ -45,6 +45,15 @@ The dispatcher matches the Java class IDs exactly. For example, `C4963m` passes 
 
 These 24 classes account for 87 of the 92 native declarations in the visible `lzurjyz` package. The dispatcher also contains seven class IDs without corresponding `af.a(Class,id)` sites in the four visible DEX files: `0x67A1`, `0x6CE6`, `0x6E79`, `0x6E3C`, `0x6F9B`, `0x6FC7`, and `0x66AA`. Their relationship to the installed app remains unverified.
 
+The decrypted `lbts` record `0x10` supplies the name side of this mapping. Its
+inflated protobuf contains **28 class IDs and 99 member-name IDs**, including
+all 24 visible `af.a` class IDs. It resolves `0x665B` to `lzurjyz/m` and member
+`0x40B` to `d`, matching `C4963m.d(int)`. It also resolves native report lookup
+IDs `0x6492 → lzurjyz/s`, `0x8DF → b` (the static FD field), and `0x758 → d`
+(the zero-argument reader method). The [member-name map](../evidence/jni_member_name_map.json)
+records these IDs without embedding the signed asset. They are **member**
+names, not all native methods: one ID names a field.
+
 The remaining five visible native declarations belong to bootstrap classes `C4976z` (three), `ac` (one), and `af` (one). The early registration helper `0xCB4F8` also calls `RegisterNatives`. At `0xFE168`, it registers pointer `0xFDCD5`: the target takes a Java `Class` in R2 and class ID in R3 and performs the dispatcher described above, identifying `af.a(Class,int)`. Another one-method registration at `0x3D16A8` points to `0x3D1885`, which processes two Java objects and returns an object after file/byte work. This is a candidate for `ac.a(String,String): byte[]`; its class name and signature have not been recovered. Two three-method registration sites (`0x37DB1A`, `0x37E3FC`) may include `C4976z`, but individual mappings would require their runtime-built class objects and signatures.
 
 ## Native string bridge
@@ -68,7 +77,7 @@ On a cache miss, `loc_4190FC` passes a descriptor at `store + 0x34` to a polymor
 
 `sub_D1128` expects at least 64 bytes and verifies that the final 32 bytes equal the **unkeyed SHA-256** of the preceding bytes. The verified prefix has a 16-byte IV followed by ciphertext in 16-byte blocks. The subsequent `0x3721EC → 0x29B480` path performs CBC-style decryption and XORs each block output with the prior IV/ciphertext block; `0x371640` checks and removes PKCS#7 padding. The block callback uses AES T-tables, including the AES S-box at `0x3B03E0` and Te0 at `0x3AFFE0`, giving strong evidence for AES-CBC. The key size and source bytes remain unknown. This is a **local string-source decoder**, not a demonstrated decoder for the APK asset.
 
-Other selected `C4963m` mappings are `b(int): boolean` → `0x1E89A1` (method ID `0x1279`), `e(int): void` → `0x1E89FD` (`0x13F1`), and `a(Class,int): void` → `0x1E8A5D` (`0x1141`). The boolean path yields 0 or 1 through `CLZ` followed by a right shift. The remaining four native pointers are recorded in the internal analysis manifest, but their Java overload names are not all proven.
+Other selected `C4963m` mappings are `b(int): boolean` → `0x1E89A1` (method ID `0x1279`), `e(int): void` → `0x1E89FD` (`0x13F1`), and `a(Class,int): void` → `0x1E8A5D` (`0x1141`). The boolean path yields 0 or 1 through `CLZ` followed by a right shift. Record `0x10` supplies the remaining *names* for this class, while signatures and exact native function assignments for all overloads still require verification.
 
 ## The `J.a()` application gate
 
@@ -78,4 +87,4 @@ The value is strongly consistent with a UID: the same source called by `0xEC9E0`
 
 ## Evidence boundary
 
-This map identifies the native registration architecture and selected method implementations in the exact Valu build. It does not establish every runtime-built method name, every string value, the full policy configuration, or server-side decisions. No original APK or library was patched for this analysis.
+This map identifies the native registration architecture, 28 asset-backed class names, 99 member-name IDs, and selected method implementations in the exact Valu build. It does not establish every runtime signature/function assignment, the large indexed string-value table, full policy configuration, or server-side decisions. No original APK or library was patched for this analysis.
