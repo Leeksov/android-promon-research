@@ -1,0 +1,57 @@
+{
+  "sample_sha256": "776e99e7b60bf9803f7ed59afc46907e6a3e8d3c9a198a9b4ec101675d0406b0",
+  "asset_sha256": "ce73b5806a2e5d6d9a4631d09400478d1ce159771f7aac7ea66db7b347044630",
+  "field12_index": {
+    "plaintext_sha256": "e7abd059b190109890db39e80a9ae82cb82eae8def0ea0ce1329362c30472bd1",
+    "bytes": 388120,
+    "pair_count": 48515,
+    "id_order": "strict ascending",
+    "id_unique": true,
+    "packed_values": "exact permutation 0..48514",
+    "record_format": "u32le ID, u32le packed value"
+  },
+  "field3_strings": {
+    "block_count": 3033,
+    "slot_count": 48515,
+    "blocks_with_16_slots": 3032,
+    "final_block_slots": 3,
+    "outer_child": "field1 wire2 message containing field2 wire2 bytes",
+    "inner_string": "field9 wire2 UTF-8 within child field2 bytes",
+    "utf8_valid_count": 48515,
+    "unique_utf8_values": 18065
+  },
+  "dex_literal_coverage": {
+    "unique_literal_ids": 46669,
+    "covered": 46669,
+    "missing": 0,
+    "extra_asset_ids": 1846
+  },
+  "validated_safe_samples": [
+    {
+      "id": 736645181,
+      "string": "com.valu/device_token"
+    },
+    {
+      "id": 681596326,
+      "string": "com.valu/webengage_authenticator"
+    },
+    {
+      "id": 1560268849,
+      "string": "flutterEngine"
+    }
+  ],
+  "other_decoded_categories": {
+    "field2_metadata_blocks": 29,
+    "field2_key_value_pairs": 92,
+    "field2_unique_keys": 87,
+    "field1_filehashes_plaintext_sha256": "935fc8fb0c7ed3b258db353d06afac3a42cae6acba13e7c565ed6401e22a56db",
+    "filehashes_top_level_fields": 3240,
+    "nested_field2_hashed_file_messages": 1635,
+    "field2_ascii_hex64_count": 1634
+  },
+  "limits": [
+    "This is an offline decoded artifact, not observed Android app behavior.",
+    "Raw strings may contain application secrets and are intentionally omitted.",
+    "PBI policy activation and server decisions remain unverified."
+  ]
+}

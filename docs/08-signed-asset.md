@@ -21,7 +21,7 @@ succeeds for all three records under that same public key:
 |---:|---:|---:|---|
 | `0x10` | First 784 bytes of its 1,040-byte payload | Final 256 bytes | Native AES-CBC path returns 761 bytes |
 | `0x20` | First 12,560 bytes of its 12,816-byte payload | Final 256 bytes | Native AES-CBC path returns 12,532 bytes |
-| `0x30` | Protobuf outer field 1, 2,452,512 bytes | Outer field 2, 256 bytes | Signed `UnsignedPbiData`; its block contents remain encrypted |
+| `0x30` | Protobuf outer field 1, 2,452,512 bytes | Outer field 2, 256 bytes | Signed `UnsignedPbiData`; repeated blocks and four singleton fields decoded offline |
 
 The native verifier `0x11975C` uses an RSA EVP key and a SHA-512 digest. The
 first two signed prefixes each fit `[16-byte IV | block-aligned ciphertext]`.
@@ -91,7 +91,7 @@ object. The [observed case map](../evidence/tag20_observed_case_map.json)
 records these destinations without assigning policy meanings. No direct read
 of these fields by the `UnsignedPbiData` `EncryptedBlock` path was proved.
 
-## Tag `0x30`: signed PBI bundle, encrypted blocks
+## Tag `0x30`: signed PBI bundle and decoded blocks
 
 Its payload is a protobuf `promon.pbi.SignedPbiData` message: field 1 contains
 2,452,512 bytes of `promon.pbi.UnsignedPbiData`, and field 2 is the verified
@@ -103,30 +103,34 @@ This corrects an earlier field-3-to-Jigsaw inference based only on function
 ordering.
 
 Every nested leaf message contains one field-1 byte payload with a length
-divisible by 16. The first large leaf has 297,088 bytes, but its raw eight-byte
-words are not an already sorted string-ID index. A prior comparison of each
-leaf's raw final 32 bytes with SHA-256 of its prefix found no matches. That
-test does **not** reject the native decoder: the code first transforms the
-trailer through two AES block calls before comparison, as detailed in
-[JNI registration and strings](03-jni-and-strings.md). The shorter leaves do
-not fit a per-leaf 256-byte RSA signature frame. The block keys, plaintext
-values, and enabled detector rules have **not** been recovered. The
-[structure manifest](../evidence/asset_proto_audit.json) records counts and
-offsets without embedding payload bytes.
+divisible by 16. A prior comparison of each leaf's *raw* final 32 bytes with
+SHA-256 of its prefix was not a valid decoder test: the native code first
+transforms that trailer with AES before comparing the digest. The shorter
+leaves also do not fit a per-leaf 256-byte RSA signature frame. The
+[structure manifest](../evidence/asset_proto_audit.json) records wire fields
+and lengths without embedding payload bytes.
 
-One consumer is identified statically. After signature verification,
+The consumer is identified statically. After signature verification,
 `sub_3C6578` sends the singleton field-1 `EncryptedBlock` bytes through a
 provider's virtual method at slot `+0xC`. The caller's wrapper points to
 singleton offset `+0x78`; adding the consumer's `+0xB48` selects the source
 wrapper slot at VA `0x4B7038`, installed during later JNI initialization.
 Its vtable resolves to `0x3CFC2C → sub_D1128`, the AES-transformed-digest and
-CBC decoder described above. If that method yields bytes, `sub_262820`
+CBC decoder described in [JNI registration and strings](03-jni-and-strings.md).
+If that method yields bytes, `sub_262820`
 constructs a `promon.pbi.FileHashes` object and `sub_413778` parses the
-returned bytes into it. The wrapper's runtime key material and the actual
-output for this field were not recovered.
+returned bytes into it.
 Helpers `sub_3C7188` and `sub_3C71D6` copy repeated field-2 and field-3
 `EncryptedBlock` payloads into internal containers at offsets `+0x140` and
-`+0xB8` respectively. These copy operations do **not** establish that those
-blocks are decrypted there. No `FileHashes` plaintext or active rule value
-has been validated.
+`+0xB8` respectively; those copy operations alone are not decryption.
+
+Separately, bounded native calls with constructor-initialized state and the
+same provider decoded **all 3,062 repeated blocks** and singleton fields
+`1`, `6`, `11`, and `12` offline. Every repeated block passed the transformed
+trailer check, AES-CBC/PKCS#7, and protobuf parsing. Field `1` yielded
+`FileHashes` records; field `12` supplied the exact ID index for the 48,515
+string slots in field `3`. The [block recovery chapter](09-pbi-blocks-and-string-index.md)
+gives validation, coverage, privacy boundaries, and the six singleton fields
+that remain undecoded. These results do not establish which PBI rules execute
+or how Valu responds on a device.
 

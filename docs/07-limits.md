@@ -6,8 +6,8 @@
 |---|---|---|
 | Promon component in this build | Decoded read-only data contains repeated `promon.pbi.*` metadata. | **Direct static evidence.** Exact Shield version remains unknown. |
 | File-backed reconstruction | Three constructor ChaCha8 calls and seven table-defined second-stage regions; per-region hashes and bounded emulator cross-checks. | **Offline observed / reconstructed.** Smaller encoded objects and later runtime transforms may remain. |
-| Signed APK asset | All three `lbts` record signatures verify with a code-constructed RSA public key; two records decrypt offline. Tag `0x10` yields JNI member names, tag `0x20` parses into 55 ID/length/payload records, and tag `0x30` field 1 has a static path toward `FileHashes`. | **Partial content recovery.** The tag `0x20` payload meanings, the runtime provider/key for tag `0x30`, and all encrypted block plaintexts remain unresolved. |
-| Native string bridge | DEX `C4963m.d(int)` calls and mapped native registration/lookup path. | **Static mapping.** The runtime store's population and a complete ID-to-string table are unresolved. |
+| Signed APK asset | All three `lbts` signatures verify. Tags `0x10`/`0x20`, all 3,062 repeated tag-`0x30` blocks, and singleton fields `1`, `6`, `11`, `12` decode offline. Field `1` yields `FileHashes` records; field `12` indexes field-`3` strings. | **Partial rule interpretation.** Six other singleton fields reject this provider; many configuration meanings and detector-to-response paths remain unresolved. |
+| Native string bridge | DEX `C4963m.d(int)` calls, native lookup, and a decoded 48,515-entry ID/slot index joined to 48,515 UTF-8 strings. | **Offline complete for visible numeric call IDs.** All 46,669 unique JADX IDs resolve, but the private full map is not published and normal-app runtime behavior is unobserved. |
 | Root/environment checks | Some properties, mount inputs, local predicates, and local result state are identified. | **Partial static trace.** The path from each result to a Valu UI or server decision is not complete. |
 | Anti-debug and anti-hook | Relevant syscalls, signals, and library code are present. | **Presence only** where no specific predicate and consumer are traced. No active-policy claim follows from an import or a PBI field. |
 | App response | A native boolean controls an early Java `onCreate` branch; its recovered UID test aligns with Android isolated-process UIDs. A native pipe-to-Java exception transport is mapped by JNI field/method shape. | **Local control flow and high-confidence transport mapping.** Neither has a proven link from a specific detector to a Valu UI outcome. |
@@ -59,8 +59,8 @@ message, but its producer and triggering condition have not been traced.
 
 ## Open questions
 
-- Which runtime input populates the native indexed-string store, and what is
-  the validated ID-to-string coverage?
+- Does the normal Android path populate the native store from this signed PBI
+  index, and which decoded configuration values are actually enforced?
 - Which PBI rules are active, and which local detector results consume them?
 - Which detector result and message are passed to the native pipe writer and Java exception reader?
 - Does an actual app launch reach each mapped check, and what does Valu display?

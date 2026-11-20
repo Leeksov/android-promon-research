@@ -61,15 +61,18 @@
     "nested_records": 3072,
     "nested_single_field_1_byte_lengths_aligned_16": 3072,
     "fields_2_and_3": "generated code links to EncryptedBlock type; JigsawBlock field 10 is absent in this asset",
-    "decryption": "not validated; prior tests with the tag10/20 signed-frame AES helper do not test the actual field-1 provider",
+    "decryption": "all 3062 repeated EncryptedBlock records and singleton fields 1,6,11,12 decoded offline through code-built sub_D1128 provider; six other singleton fields reject this provider",
     "field_1_static_consumer": "sub_3C6578 -> runtime provider vtable+0xC -> sub_262820 FileHashes constructor -> sub_413778 parser, only if provider returns nonempty bytes",
-    "field_1_provider": "source wrapper at VA0x4B7038 installed after GetEnv; vtable+0xC is sub_3CFC2C -> sub_D1128, which AES-transforms a 32-byte digest trailer before SHA256 comparison and CBC/PKCS7 processing; no validated plaintext",
-    "repeated_block_processing": "sub_3C7188 copies field2 bytes to output+0x140; sub_3C71D6 copies field3 bytes to output+0xB8; no decrypt proven there"
+    "field_1_provider": "source wrapper at VA0x4B7038 installed after GetEnv; vtable+0xC is sub_3CFC2C -> sub_D1128. Bounded post-constructor native execution produced FileHashes plaintext metadata, not a device observation",
+    "repeated_block_processing": "sub_3C7188 copies field2 bytes to output+0x140; sub_3C71D6 copies field3 bytes to output+0xB8; no decrypt proven there",
+    "block_manifest": "evidence/pbi_block_manifest.json",
+    "string_index_summary": "evidence/string_index_summary.json"
   },
   "limits": [
     "All native calls were bounded private emulation, not a device launch",
     "malloc/free/memcpy/memset were modeled only for the reached calls",
     "No raw key or proprietary plaintext is included in this manifest",
-    "The tag 0x30 body and tag 0x20 raw body are not semantically decoded"
+    "Tag 0x30 repeated blocks and singleton fields 1,6,11,12 decode offline; six singleton fields and normal app policy execution remain unresolved",
+    "Tag 0x20 record payload meanings remain partially unresolved"
   ]
 }
