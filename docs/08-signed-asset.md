@@ -21,7 +21,7 @@ succeeds for all three records under that same public key:
 |---:|---:|---:|---|
 | `0x10` | First 784 bytes of its 1,040-byte payload | Final 256 bytes | Native AES-CBC path returns 761 bytes |
 | `0x20` | First 12,560 bytes of its 12,816-byte payload | Final 256 bytes | Native AES-CBC path returns 12,532 bytes |
-| `0x30` | Protobuf outer field 1, 2,452,512 bytes | Outer field 2, 256 bytes | Signed `UnsignedPbiData`; repeated blocks and four singleton fields decoded offline |
+| `0x30` | Protobuf outer field 1, 2,452,512 bytes | Outer field 2, 256 bytes | Signed `UnsignedPbiData`; repeated blocks and all ten present singleton fields decoded offline |
 
 The native verifier `0x11975C` uses an RSA EVP key and a SHA-512 digest. The
 first two signed prefixes each fit `[16-byte IV | block-aligned ciphertext]`.
@@ -125,12 +125,12 @@ Helpers `sub_3C7188` and `sub_3C71D6` copy repeated field-2 and field-3
 `+0xB8` respectively; those copy operations alone are not decryption.
 
 Separately, bounded native calls with constructor-initialized state and the
-same provider decoded **all 3,062 repeated blocks** and singleton fields
-`1`, `6`, `11`, and `12` offline. Every repeated block passed the transformed
+same provider decoded **all 3,062 repeated blocks** and all ten present
+singleton fields offline. Every repeated block passed the transformed
 trailer check, AES-CBC/PKCS#7, and protobuf parsing. Field `1` yielded
 `FileHashes` records; field `12` supplied the exact ID index for the 48,515
 string slots in field `3`. The [block recovery chapter](09-pbi-blocks-and-string-index.md)
 gives validation, coverage, privacy boundaries, and the six singleton fields
-that remain undecoded. These results do not establish which PBI rules execute
+that decode to valid empty values. These results do not establish which PBI rules execute
 or how Valu responds on a device.
 

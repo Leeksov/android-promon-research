@@ -44,13 +44,30 @@ contains no decrypted bytes.
 | 1 | 297,024 bytes; protobuf with 3,240 top-level entries | Parsed by the native `promon.pbi.FileHashes` object. Many nested records contain a file path and 64-character hex value. These are embedded file-hash configuration entries; a sampled value did not match the sampled current asset bytes, so the exact digest baseline and enforcement rule remain unresolved. |
 | 2 | 29 decrypted blocks; 92 key/value children, 87 distinct ASCII keys | The purpose of these entries is not established. Values are not published; presence in a signed config is not proof of a blocking rule. |
 | 3 | 3,033 decrypted blocks containing 48,515 string slots | Native string-value dictionary described below. |
-| 6 | 432,023 bytes; 37 protobuf records | Strongly consistent with `LibraryInfo` data: sampled records have library path, soname, and binary fields. This does not prove every listed ABI is installed or checked. |
+| 6 | 432,023 bytes; 37 protobuf records | Generated type names identify `LibraryInfos` with `LibraryInfo` children. Sampled records have library path, soname, and binary fields. This does not prove every listed ABI is installed or checked. |
 | 11 | 34 bytes; one protobuf field | Opaque; role unknown. |
 | 12 | 388,120 bytes | Exact 48,515-entry ID index described below. |
 
-Six other 64-byte singleton fields (`4`, `5`, `7`, `8`, `9`, `14`) did not
-decode with this provider under the same model. They may use a different
-format or context; they are **not** labeled invalid asset data.
+The generated `FileHashes` parser identifies its field-1 children as
+`HashedShieldLibrary` (three records), field-2 and field-4 children as
+`HashedFile` (1,635 and one record), and field 7 as
+`skipped_apk_files` (two records). Field 3 contains 1,584 raw UTF-8 strings,
+many path-like, but its precise rule meaning is not established. This is
+embedded signed integrity configuration; the sampled digest mismatch and
+lack of a complete result-to-response trace prevent a claim that every
+record is enforced against the installed APK. The
+[sanitized category audit](../evidence/pbi_rule_categories_audit.json)
+records field counts and type anchors without names, paths, or digest values.
+
+The six other 64-byte singleton fields (`4`, `5`, `7`, `8`, `9`, `14`) also
+pass the native transformed-digest comparison, CBC, and PKCS#7 checks. Each
+returns success with **zero plaintext bytes**: its 16-byte ciphertext is a
+full padding block. An earlier batch treated zero output length as failure;
+that classification is superseded by native success-status checks and an
+independent probe of field `4`. An empty decoded value does **not** by itself
+prove the corresponding policy is disabled. The
+[empty-field validation manifest](../evidence/pbi_empty_singletons_manifest.json)
+records each field's source offset, native checkpoints, and zero-length result.
 
 ## Complete index for visible Java string calls
 
@@ -82,5 +99,6 @@ The recovered signed configuration and string map identify code and data in
 this **one** APK/ABI build. They do not show which checks execute on a real
 device, how Valu presents a result, or whether a backend accepts or rejects
 requests. The offline model did not reproduce a coherent Android parent/child
-process pair after `fork`. Remaining singleton fields and the detailed rule
-semantics of the file and library records require separate analysis.
+process pair after `fork`. The policy meaning of the empty singleton fields
+and the detailed rule semantics of the file and library records require
+separate analysis.

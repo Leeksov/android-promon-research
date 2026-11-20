@@ -30646,7 +30646,7 @@
     ]
   },
   "singleton_fields": {
-    "native_success": [
+    "native_success_nonempty": [
       {
         "field": 1,
         "asset_offset": "0x3649",
@@ -30684,38 +30684,63 @@
         "protobuf_field_count": 0
       }
     ],
-    "same_provider_rejections": [
+    "native_success_empty": [
       {
         "field": 4,
         "asset_offset": "0x191c39",
-        "encrypted_length": 64
+        "encrypted_length": 64,
+        "decoded_length": 0,
+        "decoded_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "digest_comparison_equal": true,
+        "cbc_pkcs7_success": true
       },
       {
         "field": 5,
         "asset_offset": "0x191c7d",
-        "encrypted_length": 64
+        "encrypted_length": 64,
+        "decoded_length": 0,
+        "decoded_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "digest_comparison_equal": true,
+        "cbc_pkcs7_success": true
       },
       {
         "field": 7,
         "asset_offset": "0x1fb499",
-        "encrypted_length": 64
+        "encrypted_length": 64,
+        "decoded_length": 0,
+        "decoded_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "digest_comparison_equal": true,
+        "cbc_pkcs7_success": true
       },
       {
         "field": 8,
         "asset_offset": "0x1fb4dd",
-        "encrypted_length": 64
+        "encrypted_length": 64,
+        "decoded_length": 0,
+        "decoded_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "digest_comparison_equal": true,
+        "cbc_pkcs7_success": true
       },
       {
         "field": 9,
         "asset_offset": "0x1fb521",
-        "encrypted_length": 64
+        "encrypted_length": 64,
+        "decoded_length": 0,
+        "decoded_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "digest_comparison_equal": true,
+        "cbc_pkcs7_success": true
       },
       {
         "field": 14,
         "asset_offset": "0x25a221",
-        "encrypted_length": 64
+        "encrypted_length": 64,
+        "decoded_length": 0,
+        "decoded_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "digest_comparison_equal": true,
+        "cbc_pkcs7_success": true
       }
     ],
+    "native_success_total": 10,
     "field_1_top_level_messages": 3240,
     "field_6_top_level_messages": 37,
     "field_12_index": {
@@ -30728,7 +30753,7 @@
   },
   "limits": [
     "No raw key bytes, plaintext values, filenames, or string IDs are included",
-    "The six 64-byte singleton fields rejected by this provider may use another format or key; they are not labeled invalid asset data",
+    "The six 64-byte singleton fields produce valid empty values after full-block PKCS#7 removal in this private model",
     "A successful offline decode does not prove each rule executes in Valu or reaches a UI/server decision"
   ]
 }

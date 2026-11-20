@@ -1,0 +1,234 @@
+{
+  "corrected_elf_sha256": "776e99e7b60bf9803f7ed59afc46907e6a3e8d3c9a198a9b4ec101675d0406b0",
+  "asset_sha256": "ce73b5806a2e5d6d9a4631d09400478d1ce159771f7aac7ea66db7b347044630",
+  "expected_records": 6,
+  "decoded_records": 6,
+  "native_success_empty": [
+    {
+      "index": 0,
+      "unsigned_pbi_field": 4,
+      "encrypted_asset_offset": "0x191c39",
+      "encrypted_length": 64,
+      "result": "validated_empty",
+      "native_checkpoints": [
+        "0xd1140",
+        "0xd116c",
+        "0xd117a",
+        "0xd1188",
+        "0xd11e6"
+      ],
+      "stage_results": [
+        [
+          "0xd1188",
+          "0x0"
+        ],
+        [
+          "0xd11f2",
+          "0x100a5c2c"
+        ],
+        [
+          "0xd1218",
+          "0x1"
+        ]
+      ],
+      "output_words": [
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "plaintext_length": 0,
+      "plaintext_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 1,
+      "unsigned_pbi_field": 5,
+      "encrypted_asset_offset": "0x191c7d",
+      "encrypted_length": 64,
+      "result": "validated_empty",
+      "native_checkpoints": [
+        "0xd1140",
+        "0xd116c",
+        "0xd117a",
+        "0xd1188",
+        "0xd11e6"
+      ],
+      "stage_results": [
+        [
+          "0xd1188",
+          "0x0"
+        ],
+        [
+          "0xd11f2",
+          "0x100a5c2c"
+        ],
+        [
+          "0xd1218",
+          "0x1"
+        ]
+      ],
+      "output_words": [
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "plaintext_length": 0,
+      "plaintext_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 2,
+      "unsigned_pbi_field": 7,
+      "encrypted_asset_offset": "0x1fb499",
+      "encrypted_length": 64,
+      "result": "validated_empty",
+      "native_checkpoints": [
+        "0xd1140",
+        "0xd116c",
+        "0xd117a",
+        "0xd1188",
+        "0xd11e6"
+      ],
+      "stage_results": [
+        [
+          "0xd1188",
+          "0x0"
+        ],
+        [
+          "0xd11f2",
+          "0x100a5c2c"
+        ],
+        [
+          "0xd1218",
+          "0x1"
+        ]
+      ],
+      "output_words": [
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "plaintext_length": 0,
+      "plaintext_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 3,
+      "unsigned_pbi_field": 8,
+      "encrypted_asset_offset": "0x1fb4dd",
+      "encrypted_length": 64,
+      "result": "validated_empty",
+      "native_checkpoints": [
+        "0xd1140",
+        "0xd116c",
+        "0xd117a",
+        "0xd1188",
+        "0xd11e6"
+      ],
+      "stage_results": [
+        [
+          "0xd1188",
+          "0x0"
+        ],
+        [
+          "0xd11f2",
+          "0x100a5c2c"
+        ],
+        [
+          "0xd1218",
+          "0x1"
+        ]
+      ],
+      "output_words": [
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "plaintext_length": 0,
+      "plaintext_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 4,
+      "unsigned_pbi_field": 9,
+      "encrypted_asset_offset": "0x1fb521",
+      "encrypted_length": 64,
+      "result": "validated_empty",
+      "native_checkpoints": [
+        "0xd1140",
+        "0xd116c",
+        "0xd117a",
+        "0xd1188",
+        "0xd11e6"
+      ],
+      "stage_results": [
+        [
+          "0xd1188",
+          "0x0"
+        ],
+        [
+          "0xd11f2",
+          "0x100a5c2c"
+        ],
+        [
+          "0xd1218",
+          "0x1"
+        ]
+      ],
+      "output_words": [
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "plaintext_length": 0,
+      "plaintext_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 5,
+      "unsigned_pbi_field": 14,
+      "encrypted_asset_offset": "0x25a221",
+      "encrypted_length": 64,
+      "result": "validated_empty",
+      "native_checkpoints": [
+        "0xd1140",
+        "0xd116c",
+        "0xd117a",
+        "0xd1188",
+        "0xd11e6"
+      ],
+      "stage_results": [
+        [
+          "0xd1188",
+          "0x0"
+        ],
+        [
+          "0xd11f2",
+          "0x100a5c2c"
+        ],
+        [
+          "0xd1218",
+          "0x1"
+        ]
+      ],
+      "output_words": [
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "plaintext_length": 0,
+      "plaintext_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "native_rejections": [],
+  "decoded_by_field": {
+    "4": 1,
+    "5": 1,
+    "7": 1,
+    "8": 1,
+    "9": 1,
+    "14": 1
+  },
+  "concatenated_plaintext_length": 0,
+  "concatenated_plaintext_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "protobuf_parse_count": 0,
+  "stop_reason": null,
+  "elapsed_sec": 0.02,
+  "model": "constructor replay with synthetic maps/libc and REL relocations; Stage-2 chunks overlaid; native provider with single-thread mutex success and stable pthread_self token 1",
+  "records": []
+}

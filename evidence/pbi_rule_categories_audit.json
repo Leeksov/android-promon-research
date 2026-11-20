@@ -1,0 +1,35 @@
+{
+  "sample_sha256": "776e99e7b60bf9803f7ed59afc46907e6a3e8d3c9a198a9b4ec101675d0406b0",
+  "singleton_field1_sha256": "935fc8fb0c7ed3b258db353d06afac3a42cae6acba13e7c565ed6401e22a56db",
+  "filehashes_top_field_counts": {
+    "1": 3,
+    "2": 1635,
+    "3": 1584,
+    "4": 1,
+    "5": 3,
+    "6": 12,
+    "7": 2
+  },
+  "field2_nested_count": 1635,
+  "field2_child_wire_shape_counts": {
+    "1:2": 1635,
+    "2:2": 1635
+  },
+  "field3_raw_utf8_count": 1584,
+  "field3_slash_count": 1578,
+  "field3_dot_count": 1582,
+  "field3_starts_lib_count": 34,
+  "field7_schema_label": "promon.pbi.FileHashes.skipped_apk_files",
+  "field7_label_va": "0x81BFB",
+  "singleton_field6_sha256": "71ba753dd7d266066ba250a95551eeefc6ea80dee91163d2673b662e73c86abf",
+  "field6_libraryinfo_record_count": 37,
+  "field6_type_vtable_va": "0x498980",
+  "field6_type_name_va": "0x26620C",
+  "field6_child_type_vtable_va": "0x498944",
+  "field6_child_type_name_va": "0x265F04",
+  "limits": [
+    "No raw names, paths, digests, or keys included",
+    "Embedded configuration content does not prove runtime enforcement",
+    "Field3 path-like nature does not establish its policy meaning"
+  ]
+}

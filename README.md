@@ -11,7 +11,7 @@ releases or applications.
 |---|---|---|
 | Identity | The protection ELF is byte-identical to `lib/armeabi-v7a/libefgh_customer.so` in the examined XAPK. The decoded data contains `promon.pbi.*` metadata. | The exact Shield version is unknown. |
 | Unpacking | The early constructor decrypts a loader, read-only data, and transient BSS data with ChaCha8. A table-driven second stage decrypts seven code/data regions. | Reconstruction used an offline Android model; it is not a device trace. |
-| Signed asset | All three `lbts` records verify under an embedded RSA/SHA-512 public key. Records `0x10` and `0x20`, all 3,062 repeated `EncryptedBlock` entries, and four singleton fields within `0x30` were decoded offline. | Six other singleton fields, many configuration meanings, and normal-app execution remain unresolved. |
+| Signed asset | All three `lbts` records verify under an embedded RSA/SHA-512 public key. Records `0x10` and `0x20`, all 3,062 repeated `EncryptedBlock` entries, and all ten present singleton fields within `0x30` were decoded offline. | Six singleton fields decode to valid empty values; their policy meaning, other configuration meanings, and normal-app execution remain unresolved. |
 | Java/native binding | Dynamic `RegisterNatives` calls are mapped; record `0x10` yielded 28 class names and 99 member-name IDs. A decoded PBI index resolves all 46,669 unique numeric string IDs visible in JADX. | The private full string map is not published; some bootstrap function pointers and runtime policy outcomes remain unresolved. |
 | Environment and response | Several local system-input checks and a local result code are traced. | No complete detector-to-Valu-UI or detector-to-server decision path is established. |
 
