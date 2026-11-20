@@ -111,3 +111,17 @@ values, and enabled detector rules have **not** been recovered. The
 [structure manifest](../evidence/asset_proto_audit.json) records counts and
 offsets without embedding payload bytes.
 
+One consumer is identified statically. After signature verification,
+`sub_3C6578` sends the singleton field-1 `EncryptedBlock` bytes through a
+runtime provider's virtual method at slot `+0xC`. If that method yields bytes,
+`sub_262820` constructs a `promon.pbi.FileHashes` object and `sub_413778`
+parses the returned bytes into it.
+The provider is reached through a context pointer associated with singleton
+offset `+0x78`, then context offset `+0xB48`; that pointer is not populated in
+the file-backed ELF, and its writer and key material were not recovered.
+Helpers `sub_3C7188` and `sub_3C71D6` copy repeated field-2 and field-3
+`EncryptedBlock` payloads into internal containers at offsets `+0x140` and
+`+0xB8` respectively. These copy operations do **not** establish that those
+blocks are decrypted there. No `FileHashes` plaintext or active rule value
+has been validated.
+

@@ -62,7 +62,10 @@
     "nested_single_field_1_byte_lengths_aligned_16": 3072,
     "nested_direct_sha256_suffix_matches": 0,
     "fields_2_and_3": "generated code links to EncryptedBlock type; JigsawBlock field 10 is absent in this asset",
-    "decryption": "not validated; applying the same tag10/20 padded helper to one sample from each repeated field produced structured partial output but a padding error"
+    "decryption": "not validated; applying the same tag10/20 padded helper to one sample from each repeated field produced structured partial output but a padding error",
+    "field_1_static_consumer": "sub_3C6578 -> runtime provider vtable+0xC -> sub_262820 FileHashes constructor -> sub_413778 parser, only if provider returns nonempty bytes",
+    "field_1_provider": "runtime context+0xB48 reached through singleton+0x78; writer/key unresolved",
+    "repeated_block_processing": "sub_3C7188 copies field2 bytes to output+0x140; sub_3C71D6 copies field3 bytes to output+0xB8; no decrypt proven there"
   },
   "limits": [
     "All native calls were bounded private emulation, not a device launch",
