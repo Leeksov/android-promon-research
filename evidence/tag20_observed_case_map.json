@@ -1,0 +1,349 @@
+{
+  "sample_sha256": "776e99e7b60bf9803f7ed59afc46907e6a3e8d3c9a198a9b4ec101675d0406b0",
+  "tag20_record_count": 55,
+  "observed_selector_count": 28,
+  "selector_function_va": "0x19AC40",
+  "dispatch_function_va": "0x199C88",
+  "notes": [
+    "Object offsets are from decompiled case bodies; only observed selector cases are included.",
+    "Buffer objects contain raw payload bytes; no semantic rule labels or EncryptedBlock key provenance are inferred."
+  ],
+  "cases": [
+    {
+      "selector": 0,
+      "record_count": 1,
+      "payload_lengths": [
+        64
+      ],
+      "destination_offset": 96,
+      "operation": "buffer_copy",
+      "case_va": "0x19a04e",
+      "id_sha256": "ba5db31db4b243ccce9a9a0068f80052bc45df3e3eebef73f119ea657fa699c3"
+    },
+    {
+      "selector": 5,
+      "record_count": 3,
+      "payload_lengths": [
+        128,
+        128,
+        128
+      ],
+      "destination_offset": 1000,
+      "operation": "vector_of_12B_buffer_objects",
+      "case_va": "0x19a05c",
+      "id_sha256": "f989dfa0e1166522794006d658d6d9e5ffd5b03aad74179e9bd35b6be0f08d8d"
+    },
+    {
+      "selector": 7,
+      "record_count": 1,
+      "payload_lengths": [
+        64
+      ],
+      "destination_offset": 888,
+      "operation": "buffer_copy",
+      "case_va": "0x19a384",
+      "id_sha256": "dcab211f7f5ba66ac6a917bd2820ccef89ab76f8ea9daab9acbff8570544ea92"
+    },
+    {
+      "selector": 14,
+      "record_count": 1,
+      "payload_lengths": [
+        64
+      ],
+      "destination_offset": 800,
+      "operation": "eight_byte_value",
+      "case_va": "0x19a094",
+      "id_sha256": "3d23a22cc7915d00adde5a3799e8a9ebbefa68531dc6c5ee76641db8c62a82c8"
+    },
+    {
+      "selector": 16,
+      "record_count": 1,
+      "payload_lengths": [
+        64
+      ],
+      "destination_offset": 256,
+      "operation": "buffer_copy",
+      "case_va": "0x19a0ec",
+      "id_sha256": "8183ec4529b11db1866eb3ef0bc5e49e0f1e512ec1d6b5ad47734bb18106d970"
+    },
+    {
+      "selector": 18,
+      "record_count": 1,
+      "payload_lengths": [
+        64
+      ],
+      "destination_offset": 1104,
+      "operation": "buffer_copy",
+      "case_va": "0x19a70e",
+      "id_sha256": "e3ca3d9550685a57f3cf9093f7d11697e5736664edd9ea1239ea2cf416d627c4"
+    },
+    {
+      "selector": 19,
+      "record_count": 21,
+      "payload_lengths": [
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "destination_offset": 268,
+      "operation": "vector_of_12B_buffer_objects",
+      "case_va": "0x19a32e",
+      "id_sha256": "fdb9db56b83b7a646bcef01fe57ab57cf678b104ac721a534d688914544e6975"
+    },
+    {
+      "selector": 20,
+      "record_count": 1,
+      "payload_lengths": [
+        192
+      ],
+      "destination_offset": 536,
+      "operation": "12B_buffer_object",
+      "case_va": "0x19a796",
+      "id_sha256": "708265db121ad5cb35a0c58b6f6dca62de6e54602a9f6252f93ab13523dd9e65"
+    },
+    {
+      "selector": 21,
+      "record_count": 1,
+      "payload_lengths": [
+        384
+      ],
+      "destination_offset": 1036,
+      "operation": "12B_buffer_object",
+      "case_va": "0x19a6b8",
+      "id_sha256": "277c81eda5787ee98b043fa8bc25762e1838e1214b49e1af9e19816c3e6ad5b4"
+    },
+    {
+      "selector": 27,
+      "record_count": 1,
+      "payload_lengths": [
+        336
+      ],
+      "destination_offset": 144,
+      "operation": "12B_buffer_object",
+      "case_va": "0x19a0a6",
+      "id_sha256": "d8a75cbaa27f871ec9937f718bc008dbb45a2dec227bf9d0d238b14a13269373"
+    },
+    {
+      "selector": 36,
+      "record_count": 1,
+      "payload_lengths": [
+        192
+      ],
+      "destination_offset": 1092,
+      "operation": "12B_buffer_object",
+      "case_va": "0x19a8e4",
+      "id_sha256": "10c8e37bbf38c6c71d4e852fd9de6e93ba1d9d48a78876440f4bc7790de4c4a4"
+    },
+    {
+      "selector": 39,
+      "record_count": 1,
+      "payload_lengths": [
+        64
+      ],
+      "destination_offset": 368,
+      "operation": "buffer_copy",
+      "case_va": "0x19a92a",
+      "id_sha256": "9daab3ddf55141b2a046bb2ba0045528b47118c644dae77b9e06c04b0ce2435c"
+    },
+    {
+      "selector": 43,
+      "record_count": 1,
+      "payload_lengths": [
+        192
+      ],
+      "destination_offset": 1060,
+      "operation": "12B_buffer_object",
+      "case_va": "0x19a144",
+      "id_sha256": "6f6d1806e13bcc205f2e179543fe53e6263ccf903a2bb28869fc59c141b87cce"
+    },
+    {
+      "selector": 46,
+      "record_count": 1,
+      "payload_lengths": [
+        64
+      ],
+      "destination_offset": 252,
+      "operation": "one_byte_value",
+      "case_va": "0x19a920",
+      "id_sha256": "3f0b27a48846d1c170560939f58eaa2469bdd68181ea0c295d037366a46168f0"
+    },
+    {
+      "selector": 47,
+      "record_count": 1,
+      "payload_lengths": [
+        64
+      ],
+      "destination_offset": 12,
+      "operation": "buffer_copy",
+      "case_va": "0x19a926",
+      "id_sha256": "4bc767563c1e6182b87972e21313162e623be3c1b8ffcef8463b2deddac1a15d"
+    },
+    {
+      "selector": 56,
+      "record_count": 1,
+      "payload_lengths": [
+        208
+      ],
+      "destination_offset": 1116,
+      "operation": "12B_buffer_object",
+      "case_va": "0x19a1ce",
+      "id_sha256": "14983d85bd833769809e69fc2f29b03cd039e53c8e1f4afb741bd1e82e62b9a5"
+    },
+    {
+      "selector": 59,
+      "record_count": 1,
+      "payload_lengths": [
+        64
+      ],
+      "destination_offset": 296,
+      "operation": "vector_of_12B_buffer_objects",
+      "case_va": "0x19a12c",
+      "id_sha256": "9ac3519480bbd691d95c5b2f9deeef72dfac48df6b3e86fa70cd8c18641ca34a"
+    },
+    {
+      "selector": 65,
+      "record_count": 3,
+      "payload_lengths": [
+        128,
+        128,
+        128
+      ],
+      "destination_offset": 612,
+      "operation": "vector_of_12B_buffer_objects",
+      "case_va": "0x19a200",
+      "id_sha256": "d452a559395e94835e087da384dc93308a8b20b7f080290958a6847a8091efc9"
+    },
+    {
+      "selector": 84,
+      "record_count": 1,
+      "payload_lengths": [
+        64
+      ],
+      "destination_offset": 836,
+      "operation": "buffer_copy",
+      "case_va": "0x19a828",
+      "id_sha256": "c8bd28749a85c7ac118b8cc5f929881aede1b232f8b3bff067e3d11d20ca8858"
+    },
+    {
+      "selector": 85,
+      "record_count": 1,
+      "payload_lengths": [
+        64
+      ],
+      "destination_offset": 1089,
+      "operation": "one_byte_value",
+      "case_va": "0x19a88a",
+      "id_sha256": "275941665d386297fdf63f51542d19e8a4f50b914ea44e8ff29745e47dad1cd1"
+    },
+    {
+      "selector": 86,
+      "record_count": 2,
+      "payload_lengths": [
+        800,
+        224
+      ],
+      "destination_offset": 584,
+      "operation": "vector_of_12B_buffer_objects",
+      "case_va": "0x19a176",
+      "id_sha256": "7091755a10a09173981f334550fd9074e9501679c77f9f5dcdef9f60cb723806"
+    },
+    {
+      "selector": 90,
+      "record_count": 1,
+      "payload_lengths": [
+        224
+      ],
+      "destination_offset": 548,
+      "operation": "12B_buffer_object",
+      "case_va": "0x19a830",
+      "id_sha256": "2a11b105be7612ca1a8613b29a870c197c0de384a585c1aa840c230d43f20ad0"
+    },
+    {
+      "selector": 104,
+      "record_count": 1,
+      "payload_lengths": [
+        80
+      ],
+      "destination_offset": 936,
+      "operation": "12B_buffer_object",
+      "case_va": "0x19a62c",
+      "id_sha256": "28a746edb9844ecee73c10016800447d2c62d96f06b7d40075b02c21be9eadf9"
+    },
+    {
+      "selector": 105,
+      "record_count": 1,
+      "payload_lengths": [
+        64
+      ],
+      "destination_offset": 972,
+      "operation": "buffer_copy",
+      "case_va": "0x19a524",
+      "id_sha256": "18a0846c13925c0e6e77d30c7d1884cae8c52468d6b31f851dfdff5a2920d2c8"
+    },
+    {
+      "selector": 116,
+      "record_count": 1,
+      "payload_lengths": [
+        192
+      ],
+      "destination_offset": 648,
+      "operation": "12B_buffer_object",
+      "case_va": "0x19a53c",
+      "id_sha256": "c2276dfbb242b2c23e22c2a0be6b3f96c6127b385655e482e3d600a12c78b071"
+    },
+    {
+      "selector": 123,
+      "record_count": 1,
+      "payload_lengths": [
+        64
+      ],
+      "destination_offset": 1024,
+      "operation": "buffer_copy",
+      "case_va": "0x19a5b0",
+      "id_sha256": "f8ae8aafab6e67dd6e2b44f081f664e64d1b322a1332a004c229d97e8980f42e"
+    },
+    {
+      "selector": 132,
+      "record_count": 3,
+      "payload_lengths": [
+        1232,
+        1232,
+        1232
+      ],
+      "destination_offset": 812,
+      "operation": "vector_of_12B_buffer_objects",
+      "case_va": "0x19a3d6",
+      "id_sha256": "82812cc7e3ac72cc950ef775f116bdc121c64ee2bd0ae5a22e407c5825a2de88",
+      "evidence_note": "case132 sets v17=v146; v146=a1+812; shared LABEL_117 calls sub_EB8D0(v17,payload)"
+    },
+    {
+      "selector": 135,
+      "record_count": 1,
+      "payload_lengths": [
+        416
+      ],
+      "destination_offset": 1156,
+      "operation": "12B_buffer_object",
+      "case_va": "0x19a4c4",
+      "id_sha256": "6d06c1954f9ca218d9c89f4f366b1753cc8f5d631ce6c1772d67082798f312fc"
+    }
+  ]
+}

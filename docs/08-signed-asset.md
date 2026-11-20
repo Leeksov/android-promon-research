@@ -80,6 +80,16 @@ link these records to the 28 JNI classes from tag `0x10`. Payload meaning and
 active policy values remain unresolved. The [record manifest](../evidence/tag20_record_manifest.json)
 contains offsets, lengths, and hashes without payload bytes.
 
+A bounded call to the native ID mapper recovered selector values for all 28
+IDs seen in this record set. Static inspection of the corresponding branches
+shows raw payload assignment rather than immediate decryption: selector `27`
+copies the first record's bytes to a buffer field at object offset `+144`,
+while selector `19` appears 21 times and appends buffer objects to a vector
+at `+268`. Other observed selectors write fields or vectors within the same
+object. The [observed case map](../evidence/tag20_observed_case_map.json)
+records these destinations without assigning policy meanings. No direct read
+of these fields by the `UnsignedPbiData` `EncryptedBlock` path was proved.
+
 ## Tag `0x30`: signed PBI bundle, encrypted blocks
 
 Its payload is a protobuf `promon.pbi.SignedPbiData` message: field 1 contains
