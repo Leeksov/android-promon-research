@@ -36,7 +36,9 @@
     "inner_wrapper": "AQaq + 0xFFFFFFFF sentinel; code path bypasses Deflate and strips 8-byte header",
     "raw_body_length": 12524,
     "raw_body_sha256": "cc83a9b5fde1aa2f6561d400c37f42e24234c4999d194bca8a737b8aff5c48b8",
-    "semantic_role": "unresolved"
+    "semantic_role": "record payload meanings unresolved",
+    "structure": "55 [ID16,u32le length,payload] records; 28 unique IDs; all payload lengths multiple of 16",
+    "record_manifest": "evidence/tag20_record_manifest.json"
   },
   "tag_0x30": {
     "outer_schema": "SignedPbiData, confirmed by generated parser/serializer and exact signature input",

@@ -6,7 +6,7 @@
 |---|---|---|
 | Promon component in this build | Decoded read-only data contains repeated `promon.pbi.*` metadata. | **Direct static evidence.** Exact Shield version remains unknown. |
 | File-backed reconstruction | Three constructor ChaCha8 calls and seven table-defined second-stage regions; per-region hashes and bounded emulator cross-checks. | **Offline observed / reconstructed.** Smaller encoded objects and later runtime transforms may remain. |
-| Signed APK asset | All three `lbts` record signatures verify with a code-constructed RSA public key; two records decrypt offline and one yields JNI member names. | **Partial content recovery.** The raw tag `0x20` body and tag `0x30` encrypted blocks remain unresolved. |
+| Signed APK asset | All three `lbts` record signatures verify with a code-constructed RSA public key; two records decrypt offline. Tag `0x10` yields JNI member names, while tag `0x20` parses into 55 ID/length/payload records. | **Partial content recovery.** The tag `0x20` payload meanings and tag `0x30` encrypted blocks remain unresolved. |
 | Native string bridge | DEX `C4963m.d(int)` calls and mapped native registration/lookup path. | **Static mapping.** The runtime store's population and a complete ID-to-string table are unresolved. |
 | Root/environment checks | Some properties, mount inputs, local predicates, and local result state are identified. | **Partial static trace.** The path from each result to a Valu UI or server decision is not complete. |
 | Anti-debug and anti-hook | Relevant syscalls, signals, and library code are present. | **Presence only** where no specific predicate and consumer are traced. No active-policy claim follows from an import or a PBI field. |

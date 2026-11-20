@@ -68,8 +68,17 @@ for the function-pointer map and remaining string-value limits.
 The 12,532-byte native result also starts with `AQaq`, followed by the
 sentinel `0xFFFFFFFF`. In this branch the native `0x1E9994` path skips
 Deflate and removes the eight-byte header. The remaining 12,524 bytes are
-high-entropy. They have not been classified as plaintext PBI, a string table,
-or another record format; their consumer and active values are unresolved.
+high-entropy. The *outer caller* at `0x1763CE` passes the decoded result to
+`0x19F358`; `0x1E9994` itself does not make that call. The parser at
+`0x19DB84` consumes exactly **55 records** of the form
+`[16-byte ID][u32le payload length][payload]`, ending at EOF. There are 28
+unique IDs, all found byte-for-byte in the decoded ELF. `0x19AC40` maps each
+ID to a numeric selector, and `0x199C88` stores the corresponding payload in
+an internal object. All payload lengths are divisible by 16; none is a whole
+input to the separate SHA-256-trailer decoder. The 28-ID count alone does not
+link these records to the 28 JNI classes from tag `0x10`. Payload meaning and
+active policy values remain unresolved. The [record manifest](../evidence/tag20_record_manifest.json)
+contains offsets, lengths, and hashes without payload bytes.
 
 ## Tag `0x30`: signed PBI bundle, encrypted blocks
 
