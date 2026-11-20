@@ -6,7 +6,7 @@
   "dispatch_function_va": "0x199C88",
   "notes": [
     "Object offsets are from decompiled case bodies; only observed selector cases are included.",
-    "Buffer objects contain raw payload bytes; no semantic rule labels or EncryptedBlock key provenance are inferred."
+    "Selectors 19 and 27 call sub_194B84: provider-transform payload, strip four-byte prefix, then store buffer object. Other selector operation labels describe destinations only; transform and policy meaning remain unclassified."
   ],
   "cases": [
     {
@@ -106,7 +106,8 @@
       "destination_offset": 268,
       "operation": "vector_of_12B_buffer_objects",
       "case_va": "0x19a32e",
-      "id_sha256": "fdb9db56b83b7a646bcef01fe57ab57cf678b104ac721a534d688914544e6975"
+      "id_sha256": "fdb9db56b83b7a646bcef01fe57ab57cf678b104ac721a534d688914544e6975",
+      "provider_transform": "sub_194B84 virtual provider at 0x4B4A90, then four-byte prefix removal; output bytes not published"
     },
     {
       "selector": 20,
@@ -139,7 +140,8 @@
       "destination_offset": 144,
       "operation": "12B_buffer_object",
       "case_va": "0x19a0a6",
-      "id_sha256": "d8a75cbaa27f871ec9937f718bc008dbb45a2dec227bf9d0d238b14a13269373"
+      "id_sha256": "d8a75cbaa27f871ec9937f718bc008dbb45a2dec227bf9d0d238b14a13269373",
+      "provider_transform": "sub_194B84 virtual provider at 0x4B4A90, then four-byte prefix removal; output bytes not published"
     },
     {
       "selector": 36,

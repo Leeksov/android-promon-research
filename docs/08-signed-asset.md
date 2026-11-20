@@ -83,13 +83,18 @@ contains offsets, lengths, and hashes without payload bytes.
 
 A bounded call to the native ID mapper recovered selector values for all 28
 IDs seen in this record set. Static inspection of the corresponding branches
-shows raw payload assignment rather than immediate decryption: selector `27`
-copies the first record's bytes to a buffer field at object offset `+144`,
-while selector `19` appears 21 times and appends buffer objects to a vector
-at `+268`. Other observed selectors write fields or vectors within the same
-object. The [observed case map](../evidence/tag20_observed_case_map.json)
-records these destinations without assigning policy meanings. No direct read
-of these fields by the `UnsignedPbiData` `EncryptedBlock` path was proved.
+shows where values are stored. For selectors `27` and `19`, helper `0x194B84`
+first passes the record payload through a virtual provider at `0x4B4A90`,
+then removes a four-byte prefix from the provider output before storing it.
+Selector `27` stores the resulting buffer at object offset `+144`; selector
+`19` appears 21 times and appends resulting buffer objects to a vector at
+`+268`. Other observed selectors write fields or vectors, but their
+raw-versus-transformed byte paths have not all been classified. A separate
+vector comparison helper `0x170494` ASCII-hex-decodes elements and returns
+local codes `0x100` or `0x101`; its input has not been proved to originate in
+selector `19`'s vector. The [observed case map](../evidence/tag20_observed_case_map.json)
+records destinations without assigning policy meanings. No direct read of
+these fields by the `UnsignedPbiData` `EncryptedBlock` path was proved.
 
 ## Tag `0x30`: signed PBI bundle and decoded blocks
 
