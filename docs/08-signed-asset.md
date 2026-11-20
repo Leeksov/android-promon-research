@@ -75,7 +75,8 @@ high-entropy. The *outer caller* at `0x1763CE` passes the decoded result to
 unique IDs, all found byte-for-byte in the decoded ELF. `0x19AC40` maps each
 ID to a numeric selector, and `0x199C88` stores the corresponding payload in
 an internal object. All payload lengths are divisible by 16; none is a whole
-input to the separate SHA-256-trailer decoder. The 28-ID count alone does not
+input proven to yield plaintext through the separate string-source decoder.
+The 28-ID count alone does not
 link these records to the 28 JNI classes from tag `0x10`. Payload meaning and
 active policy values remain unresolved. The [record manifest](../evidence/tag20_record_manifest.json)
 contains offsets, lengths, and hashes without payload bytes.
@@ -103,22 +104,26 @@ ordering.
 
 Every nested leaf message contains one field-1 byte payload with a length
 divisible by 16. The first large leaf has 297,088 bytes, but its raw eight-byte
-words are not an already sorted string-ID index. None of the 3,072 leaves is
-a whole input to the separate SHA-256-trailer decoder described in
-[JNI registration and strings](03-jni-and-strings.md). Nor do the shorter
-leaves fit a per-leaf 256-byte RSA signature frame. The block keys, plaintext
+words are not an already sorted string-ID index. A prior comparison of each
+leaf's raw final 32 bytes with SHA-256 of its prefix found no matches. That
+test does **not** reject the native decoder: the code first transforms the
+trailer through two AES block calls before comparison, as detailed in
+[JNI registration and strings](03-jni-and-strings.md). The shorter leaves do
+not fit a per-leaf 256-byte RSA signature frame. The block keys, plaintext
 values, and enabled detector rules have **not** been recovered. The
 [structure manifest](../evidence/asset_proto_audit.json) records counts and
 offsets without embedding payload bytes.
 
 One consumer is identified statically. After signature verification,
 `sub_3C6578` sends the singleton field-1 `EncryptedBlock` bytes through a
-runtime provider's virtual method at slot `+0xC`. If that method yields bytes,
-`sub_262820` constructs a `promon.pbi.FileHashes` object and `sub_413778`
-parses the returned bytes into it.
-The provider is reached through a context pointer associated with singleton
-offset `+0x78`, then context offset `+0xB48`; that pointer is not populated in
-the file-backed ELF, and its writer and key material were not recovered.
+provider's virtual method at slot `+0xC`. The caller's wrapper points to
+singleton offset `+0x78`; adding the consumer's `+0xB48` selects the source
+wrapper slot at VA `0x4B7038`, installed during later JNI initialization.
+Its vtable resolves to `0x3CFC2C → sub_D1128`, the AES-transformed-digest and
+CBC decoder described above. If that method yields bytes, `sub_262820`
+constructs a `promon.pbi.FileHashes` object and `sub_413778` parses the
+returned bytes into it. The wrapper's runtime key material and the actual
+output for this field were not recovered.
 Helpers `sub_3C7188` and `sub_3C71D6` copy repeated field-2 and field-3
 `EncryptedBlock` payloads into internal containers at offsets `+0x140` and
 `+0xB8` respectively. These copy operations do **not** establish that those

@@ -90,6 +90,5 @@
     }
   },
   "single_field1_payloads_aligned16": 3072,
-  "single_field1_sha256_suffix_matches": 0,
-  "scope": "wire structure and direct SHA-256 trailer tests only; no decryption or signature verification"
+  "scope": "protobuf wire structure and lengths only; no block decryption or signature verification in this manifest"
 }
