@@ -92,10 +92,14 @@ Selector `27` stores the resulting buffer at object offset `+144`; selector
 raw-versus-transformed byte paths have not all been classified. After a
 conditional selection of the parsed object into global `0x4B4AA0`, helper
 `0x170494` reads **that same selector-`19` vector** at `+268`, ASCII-hex-decodes
-its elements, and compares them with an input byte value. It returns local
-`0x100` for match/empty and `0x101` on exhaustion. The input value comes
-from a separate record path, but its subject and the app's
-response to these codes remain unknown. The [observed case map](../evidence/tag20_observed_case_map.json)
+its elements, and compares them with an input byte value. It **writes** local
+status `0x100` for match/empty or `0x101` on exhaustion to an output field
+at `+4`; it does not return those codes in `R0`. Its sole observed caller at
+`0x21E6AE` reads that field's low byte and chooses one of two flattened
+control-flow states before hub `0x21E920`. The input value comes from a
+separate record path, but its subject and any eventual app response remain
+unknown. No edge from this status to the separate `sub_228180` dispatcher
+path has been proved. The [observed case map](../evidence/tag20_observed_case_map.json)
 records destinations without assigning policy meanings. No direct read of
 these fields by the `UnsignedPbiData` `EncryptedBlock` path was proved.
 

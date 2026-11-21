@@ -347,5 +347,13 @@
       "case_va": "0x19a4c4",
       "id_sha256": "6d06c1954f9ca218d9c89f4f366b1753cc8f5d631ce6c1772d67082798f312fc"
     }
-  ]
+  ],
+  "verified_selector_19_consumer": {
+    "function_va": "0x170494",
+    "source": "parsed tag20 object selected into global 0x4B4AA0; vector at object+268",
+    "operation": "ASCII-hex decode and byte comparison with separate input record",
+    "output": "writes status 0x100 on match/empty or 0x101 on exhaustion at output+4; not R0",
+    "sole_observed_caller": "0x21E6AE reads low status byte and selects CFF state before 0x21E920",
+    "limits": "comparison subject, policy direction, and any link to sub_228180/UI/server unresolved"
+  }
 }
