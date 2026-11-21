@@ -59,6 +59,14 @@ record is enforced against the installed APK. The
 [sanitized category audit](../evidence/pbi_rule_categories_audit.json)
 records field counts and type anchors without names, paths, or digest values.
 
+Native apply helpers install this configuration into runtime structures:
+`0x3C69D4 → 0x3C8FB8` iterates `HashedFile` field-2 entries and inserts
+lookup nodes into a tree rooted at `(singleton + 0x78) + 4`; `0x3C6BFC`
+installs field-3 strings at context `+0xA4`; `0x3C6D18` handles the three
+`HashedShieldLibrary` entries. These observed helpers build lookup state.
+They do **not** themselves open a file, calculate its hash, or emit a
+blocking verdict. A later measuring consumer remains to be traced.
+
 The six other 64-byte singleton fields (`4`, `5`, `7`, `8`, `9`, `14`) also
 pass the native transformed-digest comparison, CBC, and PKCS#7 checks. Each
 returns success with **zero plaintext bytes**: its 16-byte ciphertext is a

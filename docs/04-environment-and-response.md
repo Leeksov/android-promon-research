@@ -28,7 +28,15 @@ The caller at `0x1ED8FC` tests this boolean. On the nonzero path it sets `R2=0x1
 
 The native first-result value in `dword_4AD524` is read by `sub_1EC2E8`, including from the path at `0x26CF3E`. The helper beginning at `0x26CF2C` adds `0xE2` to the low byte, uses `loc_17AEC0` to obtain a string, uppercases it, and writes it into a caller-provided string. This establishes a local **code-to-message** path; the caller and any network or Java sink are not yet resolved.
 
-The native initializer at `0x1D3AAC` creates a pipe-like FD pair in `0x4B5E44`. At `0x1D3B2C` it passes the first FD to a helper that uses `JNIEnv.SetStaticIntField` (`+0x27C`); at `0x1D3B9E` it calls a static Java method through `JNIEnv.CallStaticVoidMethodV` (`+0x238`) with no Java arguments. The same runtime-built class identifier is used for both calls. In the injected DEX, `lzurjyz.C4969s` uniquely combines a static integer field initialized to `-1` with a zero-argument static `d()` method that starts a reader thread. This gives a **high-confidence native-to-Java FD and activation mapping**, although the class, field, and method name bytes in the native lookup remain undecoded.
+At `0x235242` and `0x235AEE`, the first-result code is packaged with a flag;
+`sub_D6208` stores that pair in the singleton at `0x4B3FFC + 0x38` under a mutex.
+The subsequent `sub_228180` path performs a lock-protected lookup and
+insertion/update in a **different** singleton's container at
+`0x4B6478 + 0x60`.
+This establishes internal retention and distribution of the local result,
+but no edge from code `0x12` to the signal publisher or Java FD reader.
+
+The native initializer at `0x1D3AAC` creates a pipe-like FD pair in `0x4B5E44`. At `0x1D3B2C` it passes the first FD to a helper that uses `JNIEnv.SetStaticIntField` (`+0x27C`); at `0x1D3B9E` it calls a static Java method through `JNIEnv.CallStaticVoidMethodV` (`+0x238`) with no Java arguments. The same class identifier is used for both calls. The decoded signed asset maps that ID to `lzurjyz/s`, the field-name ID to `b`, and the method-name ID to `d`; the visible DEX class `C4969s` has the corresponding static integer FD field and zero-argument reader method. This establishes the native-to-Java FD and activation mapping for this build, while normal-runtime reachability and any specific detector trigger remain unobserved.
 
 The second pipe FD is stored for native use at `0x1D3CEC → 0xFED0C`; a worker passes it with a constructed string to `sub_FEC7C`, which repeatedly invokes a write-like imported thunk and handles `EAGAIN`/`EINTR`. This establishes a local message transport candidate. The native string's source, its two-character code, and a connection from the `0x12` mount result to this writer are **not** established. The Java reader parses a two-character hexadecimal code ending at `?`, creates an `ak`-derived `RuntimeException`, and invokes the default `UncaughtExceptionHandler`.
 

@@ -89,10 +89,13 @@ then removes a four-byte prefix from the provider output before storing it.
 Selector `27` stores the resulting buffer at object offset `+144`; selector
 `19` appears 21 times and appends resulting buffer objects to a vector at
 `+268`. Other observed selectors write fields or vectors, but their
-raw-versus-transformed byte paths have not all been classified. A separate
-vector comparison helper `0x170494` ASCII-hex-decodes elements and returns
-local codes `0x100` or `0x101`; its input has not been proved to originate in
-selector `19`'s vector. The [observed case map](../evidence/tag20_observed_case_map.json)
+raw-versus-transformed byte paths have not all been classified. After a
+conditional selection of the parsed object into global `0x4B4AA0`, helper
+`0x170494` reads **that same selector-`19` vector** at `+268`, ASCII-hex-decodes
+its elements, and compares them with an input byte value. It returns local
+`0x100` for match/empty and `0x101` on exhaustion. The input value comes
+from a separate record path, but its subject and the app's
+response to these codes remain unknown. The [observed case map](../evidence/tag20_observed_case_map.json)
 records destinations without assigning policy meanings. No direct read of
 these fields by the `UnsignedPbiData` `EncryptedBlock` path was proved.
 
