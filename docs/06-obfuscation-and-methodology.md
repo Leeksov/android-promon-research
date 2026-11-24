@@ -18,7 +18,9 @@ identification of a particular obfuscator or release.
 
 ## Read-only unslopper audit
 
-The local `unslopper` update in commits `07dadec` and `c2991a8` adds action
+The published `unslopper` update in commits
+[`9ba6559`](https://github.com/Leeksov/unslopper/commit/9ba6559db10d062ed4432b12cd366ca920fce361)
+and [`c6c6193`](https://github.com/Leeksov/unslopper/commit/c6c6193b668d7080bcd5c96199a0963fd617cc31) adds action
 `40` for this exact corrected ELF hash. It checks ARM32 Thumb mode, byte
 fingerprints, incoming code references, and constant-state predecessor edges
 at the two hubs; it also reports an encoded indirect-call anchor. The action
