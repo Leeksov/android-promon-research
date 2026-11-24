@@ -53,11 +53,22 @@ The generated `FileHashes` parser identifies its field-1 children as
 `HashedFile` (1,635 and one record), and field 7 as
 `skipped_apk_files` (two records). Field 3 contains 1,584 raw UTF-8 strings,
 many path-like, but its precise rule meaning is not established. This is
-embedded signed integrity configuration; the sampled digest mismatch and
-lack of a complete result-to-response trace prevent a claim that every
-record is enforced against the installed APK. The
+embedded signed integrity configuration; the missing byte-measurement and
+result-to-response traces prevent a claim that every record is enforced
+against the installed APK. The
 [sanitized category audit](../evidence/pbi_rule_categories_audit.json)
 records field counts and type anchors without names, paths, or digest values.
+
+An offline same-build byte comparison tested a narrower hypothesis. Of 1,636
+`HashedFile` records, 1,634 contain a literal path and 64-character hex value;
+all 1,634 paths occur as APK ZIP member names. **None** of those configured
+values matched SHA-256 of the same member's uncompressed bytes, and none
+matched SHA-256 among the checked whole APK/XAPK files or compressed and
+uncompressed ZIP-member bytes. The [aggregate audit](../evidence/filehash_baseline_audit.json)
+records denominators and exact limits without file names or digest values.
+This tests a simple SHA-256 interpretation of the supplied mirror files; the
+actual measurement algorithm, install-time bytes, and path normalization are
+not established. Zero matches do not negate the native integrity capability.
 
 Native apply helpers install this configuration into runtime structures:
 `0x3C69D4 → 0x3C8FB8` iterates `HashedFile` field-2 entries and inserts

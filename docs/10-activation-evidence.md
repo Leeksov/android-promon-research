@@ -39,4 +39,10 @@ limit, not proof that the check never executes.
 - Direct `open`/`openat` and one-shot SHA-256 candidates also lacked a proven
   configured-baseline edge. These negative checks are scoped to the inspected
   call paths; indirect or inlined measurement remains possible.
+- A separate [offline baseline comparison](../evidence/filehash_baseline_audit.json)
+  found all 1,634 literal configured paths in the supplied APK ZIP names but
+  zero simple SHA-256 matches for their same-path uncompressed members or the
+  other checked APK/ZIP byte representations. The native hash algorithm and
+  install-time measurement range are unknown; this is a negative test of one
+  byte interpretation, not an enforcement result.
 

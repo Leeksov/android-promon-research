@@ -1,0 +1,44 @@
+{
+  "candidate_counts": {
+    "apk_containers_examined": 21,
+    "apk_entries_examined": 5903,
+    "nested_apks_examined": 20,
+    "xapk_outer_entries_examined": 22
+  },
+  "limits": [
+    "SHA-256 was tested because valid configured values are 64 ASCII hex characters; no code path has yet established that HashedFile is measured with SHA-256.",
+    "The supplied APKPure XAPK may differ byte-for-byte from the install-time Play split set or the protection vendor's baseline target.",
+    "The strict path check uses literal ZIP entry names; installed filesystem paths and any configured normalization were not reconstructed.",
+    "A zero intersection does not show that runtime file integrity is absent or inactive."
+  ],
+  "method": "SHA-256 of exact supplied APK and XAPK whole-file bytes, nested APK whole files, and each APK/XAPK ZIP entry's uncompressed bytes and raw compressed payload bytes; no path or digest transforms",
+  "results": {
+    "configured_paths_exactly_present_as_apk_zip_names": 1634,
+    "configured_records_exact_name_and_uncompressed_sha256_match": 0,
+    "configured_records_matching_any_candidate": 0,
+    "configured_records_matching_by_representation": {},
+    "unique_configured_digests_matching_by_representation": {}
+  },
+  "sample": {
+    "base_apk_sha256": "59f5555bd4e9e0397817ae088a80ebc1874ffaf7402beb6758d571f94a1c9d51",
+    "xapk_sha256": "ed8cbe0f404b70c9e507e4b406e376579c5ad2edf8dc6d01929fc60a2958da01"
+  },
+  "source": {
+    "filehashes_plaintext_bytes": 297024,
+    "filehashes_plaintext_sha256": "935fc8fb0c7ed3b258db353d06afac3a42cae6acba13e7c565ed6401e22a56db",
+    "has_path_and_64hex_digest": 1634,
+    "hashed_file_field2_records": 1635,
+    "hashed_file_field4_records": 1,
+    "invalid_or_non64hex_records": 2,
+    "top_level_field_counts": {
+      "1": 3,
+      "2": 1635,
+      "3": 1584,
+      "4": 1,
+      "5": 3,
+      "6": 12,
+      "7": 2
+    },
+    "unique_valid_digests": 1602
+  }
+}
