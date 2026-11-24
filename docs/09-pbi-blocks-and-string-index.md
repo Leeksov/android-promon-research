@@ -65,7 +65,9 @@ lookup nodes into a tree rooted at `(singleton + 0x78) + 4`; `0x3C6BFC`
 installs field-3 strings at context `+0xA4`; `0x3C6D18` handles the three
 `HashedShieldLibrary` entries. These observed helpers build lookup state.
 They do **not** themselves open a file, calculate its hash, or emit a
-blocking verdict. A later measuring consumer remains to be traced.
+blocking verdict. A bounded check of direct `open`/`openat` candidates and
+known context accessors did not link a file measurement back to this tree;
+an inlined or indirect consumer remains possible.
 
 The six other 64-byte singleton fields (`4`, `5`, `7`, `8`, `9`, `14`) also
 pass the native transformed-digest comparison, CBC, and PKCS#7 checks. Each

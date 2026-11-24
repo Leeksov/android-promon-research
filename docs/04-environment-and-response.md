@@ -30,6 +30,9 @@ The native first-result value in `dword_4AD524` is read by `sub_1EC2E8`, includi
 
 At `0x235242` and `0x235AEE`, the first-result code is packaged with a flag;
 `sub_D6208` stores that pair in the singleton at `0x4B3FFC + 0x38` under a mutex.
+If that slot is already valid and its first **flag byte** equals the new flag,
+the function skips copying the eight-byte pair; it does not compare the
+adjacent 32-bit code in that condition (`0xD621A–0xD6236`).
 The subsequent `sub_228180` path performs a lock-protected lookup and
 insertion/update in a **different** singleton's container at
 `0x4B6478 + 0x60`.
