@@ -25,3 +25,18 @@ where an address and value flow support it. Indirect access through flattened
 code can hide additional consumers; a failed static search is a coverage
 limit, not proof that the check never executes.
 
+## Alternative measurement paths checked
+
+- Native `AndroidManifest.xml` lookup at `0x113E78 → sub_1164E4` uses a ZIP
+  entry hash table; APK Signing Block extraction at `sub_26ECD0 → sub_39092C`
+  is another path. Neither inspected path was linked to a read of the
+  installed `FileHashes` tree or a comparison of its configured digest with
+  calculated file bytes.
+- A native `.so` suffix check at `0x1157BC` uses a separate registry rooted at
+  `0x4B7D14`, not the `LibraryInfos` map at `0x4B6478 + 0x1C8`. The
+  `LibraryInfos` getter `0x106B10` compares string keys but does not measure
+  loaded ELF segments in its checked body.
+- Direct `open`/`openat` and one-shot SHA-256 candidates also lacked a proven
+  configured-baseline edge. These negative checks are scoped to the inspected
+  call paths; indirect or inlined measurement remains possible.
+
