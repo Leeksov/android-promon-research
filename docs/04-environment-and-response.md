@@ -16,6 +16,11 @@ The helper at `0xD3938` calls `__system_property_find` at `0xD3958` and, when av
 
 `loc_D47E8` also compares returned strings against the literals `locked` and `green`. The comparison helper `sub_D5110` checks length, then performs an ASCII case-insensitive byte comparison (`0xD5136–0xD514E`). Calls from `loc_D47E8` occur at `0xD4E8C`, `0xD4EB8`, `0xD4EF0`, and `0xD4F18`. The exact property name supplying each comparison has not been established for every branch. The output of `loc_D47E8` is consumed by `loc_1D1E04` and `loc_379F6C`; their results select branches in larger flattened functions at `0x233B48` and `0x21F686`. This is a demonstrated source-to-local-predicate path, not a demonstrated root verdict or app block.
 
+One branch stores a derived boolean through `sub_D5FC6 → sub_D5FD8` at
+singleton `0x4B3FFC + 0x16`. The latch updates the byte when its previous
+value is invalid or different; otherwise it leaves it unchanged. This
+establishes local state transition and deduplication, not a device rejection.
+
 The runtime also has a property-enumeration path: `sub_C1B74` lazily initializes a context via `loc_D38FC`, which calls `__system_property_foreach` at `0xD391C`. Its callback `sub_D5158` calls `__system_property_read_callback`. The keys and consumer decisions of that enumeration remain unresolved.
 
 ## Mount-data check

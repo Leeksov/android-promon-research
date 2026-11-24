@@ -46,6 +46,12 @@ The decoded read-only data includes repeated `promon.pbi.*` names, including
 same-build evidence of a Promon component. It does not disclose the exact
 Shield version or show which configurable protections are active.
 
+No Shield release or build-number marker was found in the ELF, decoded PBI
+metadata, or recovered string dictionary; the ELF also lacks a Build-ID note.
+The Valu app version and hashes identify this **sample**, not a Promon release.
+A [Promon announcement of Android Shield 9.0.1 LTS](https://promon.io/security-news/how-responsible-disclosure-helped-us-strengthen-shield-for-mobile-on-android)
+does not show that Valu was re-shielded with that release.
+
 ## What the architecture does not yet prove
 
 The decoded runtime contains system-property readers, signal handlers, and

@@ -42,7 +42,7 @@ contains no decrypted bytes.
 | `UnsignedPbiData` field | Offline result | Supported interpretation |
 |---:|---|---|
 | 1 | 297,024 bytes; protobuf with 3,240 top-level entries | Parsed by the native `promon.pbi.FileHashes` object. Many nested records contain a file path and 64-character hex value. These are embedded file-hash configuration entries; a sampled value did not match the sampled current asset bytes, so the exact digest baseline and enforcement rule remain unresolved. |
-| 2 | 29 decrypted blocks; 92 key/value children, 87 distinct ASCII keys | The purpose of these entries is not established. Values are not published; presence in a signed config is not proof of a blocking rule. |
+| 2 | 29 decrypted blocks; 92 key/value children, 87 distinct ASCII keys | A selected block is parsed as `promon.pbi.PullBindings` through `0x17917C → sub_266B3C → sub_413778`. All 29 blocks are compatible with its field layout, with varying child counts; their key meanings and runtime selection remain unresolved. |
 | 3 | 3,033 decrypted blocks containing 48,515 string slots | Native string-value dictionary described below. |
 | 6 | 432,023 bytes; 37 protobuf records | Generated type names identify `LibraryInfos` with `LibraryInfo` children. Sampled records have library path, soname, and binary fields. This does not prove every listed ABI is installed or checked. |
 | 11 | 34 bytes; one protobuf field | Opaque; role unknown. |

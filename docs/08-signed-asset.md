@@ -103,6 +103,11 @@ path has been proved. The [observed case map](../evidence/tag20_observed_case_ma
 records destinations without assigning policy meanings. No direct read of
 these fields by the `UnsignedPbiData` `EncryptedBlock` path was proved.
 
+Selectors `14` and `104` populate fields at object offsets `+800` and
+`+936`. `sub_19F5B8` compares those fields when choosing which parsed
+tag-`0x20` object becomes current. This is configuration-object selection;
+the meaning of either field and any protection verdict remain unknown.
+
 ## Tag `0x30`: signed PBI bundle and decoded blocks
 
 Its payload is a protobuf `promon.pbi.SignedPbiData` message: field 1 contains
