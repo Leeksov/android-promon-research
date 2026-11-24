@@ -37,7 +37,8 @@ signed-record checks and partial decryption outcomes.
 7. [Environment checks and local response](docs/04-environment-and-response.md)
 8. [Code integrity](docs/05-integrity.md)
 9. [Obfuscation and method](docs/06-obfuscation-and-methodology.md)
-10. [Evidence limits and open questions](docs/07-limits.md)
+10. [Configuration use and response evidence](docs/10-activation-evidence.md)
+11. [Evidence limits and open questions](docs/07-limits.md)
 
 ## How claims are labeled
 
